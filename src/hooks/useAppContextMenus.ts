@@ -2,6 +2,8 @@ import { useCallback, useMemo, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import {
   Aperture,
+  CalendarDays,
+  CalendarX2,
   Check,
   CircleDot,
   ListFilter,
@@ -131,6 +133,8 @@ import {
   isLibraryViewId,
   isPathsViewId,
   loadAlbums,
+  loadTimeline,
+  setFolderDate,
   targetAlbumId,
   useNavigatorStore,
 } from '../store/useNavigatorStore';
@@ -1448,6 +1452,32 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
             },
           })),
         },
+        ...(isInLibrary
+          ? [
+              {
+                icon: CalendarDays,
+                label: t('contextMenus.folders.changeDate'),
+                onClick: async () => {
+                  await loadTimeline();
+                  const folder = useNavigatorStore.getState().timeline.find((entry) => entry.path === targetPath);
+                  setUI({
+                    folderActionTarget: targetPath,
+                    folderActionDate: folder?.date.slice(0, 10) ?? '',
+                    isFolderDateModalOpen: true,
+                  });
+                },
+              },
+            ]
+          : []),
+        ...(appSettings?.folderDates?.[targetPath]
+          ? [
+              {
+                icon: CalendarX2,
+                label: t('contextMenus.folders.resetDate'),
+                onClick: () => void setFolderDate(targetPath, null),
+              },
+            ]
+          : []),
         { type: OPTION_SEPARATOR },
         {
           disabled: copiedFilePaths.length === 0 || isUnavailable,

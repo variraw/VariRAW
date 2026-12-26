@@ -350,7 +350,9 @@
       "unflagged": "Chưa đánh dấu"
     },
     "folders": {
+      "changeDate": "Đổi ngày",
       "changeIcon": "Đổi biểu tượng",
+      "resetDate": "Đặt lại ngày",
       "confirm": "Xác nhận",
       "copyHere_one": "Chép ảnh vào đây",
       "copyHere_other": "Chép {{count}} ảnh vào đây",

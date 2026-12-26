@@ -350,7 +350,9 @@
       "unflagged": "Unflagged"
     },
     "folders": {
+      "changeDate": "Change Date",
       "changeIcon": "Change Icon",
+      "resetDate": "Reset Date",
       "confirm": "Confirm",
       "copyHere_one": "Copy Image Here",
       "copyHere_other": "Copy {{count}} Images Here",

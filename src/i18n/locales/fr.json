@@ -351,7 +351,9 @@
       "unflagged": "Non marquée"
     },
     "folders": {
+      "changeDate": "Changer la date",
       "changeIcon": "Changer l'icône",
+      "resetDate": "Réinitialiser la date",
       "confirm": "Confirmer",
       "copyHere_one": "Copier l'image ici",
       "copyHere_many": "Copier {{count}} images ici",

@@ -182,6 +182,7 @@ export interface AppSettings {
   checkForUpdates?: boolean;
   openTreeSections?: string[];
   folderIcons?: Record<string, string>;
+  folderDates?: Record<string, string>;
   targetAlbumId?: string | null;
   exifOverlay?: ExifOverlay;
   language?: string;

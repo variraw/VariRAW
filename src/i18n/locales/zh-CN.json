@@ -350,7 +350,9 @@
       "unflagged": "无标记"
     },
     "folders": {
+      "changeDate": "更改日期",
       "changeIcon": "更换图标",
+      "resetDate": "重置日期",
       "confirm": "确认",
       "copyHere_one": "复制图像至此",
       "copyHere_other": "复制 {{count}} 张图像至此",

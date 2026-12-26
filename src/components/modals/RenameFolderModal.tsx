@@ -12,6 +12,7 @@ interface RenameFolderModalProps {
   title?: string;
   placeholder?: string;
   buttonText?: string;
+  type?: 'text' | 'date';
 }
 
 export default function RenameFolderModal({
@@ -22,6 +23,7 @@ export default function RenameFolderModal({
   title,
   placeholder,
   buttonText,
+  type = 'text',
 }: RenameFolderModalProps) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
@@ -45,13 +47,15 @@ export default function RenameFolderModal({
     }
   }, [isOpen, currentName]);
 
+  const trimmed = name.trim();
+  const canSave = !!trimmed && trimmed !== currentName && (type !== 'date' || trimmed >= '1000');
+
   const handleSave = useCallback(() => {
-    const trimmed = name.trim();
-    if (trimmed && trimmed !== currentName) {
+    if (canSave) {
       onSave(trimmed);
     }
     onClose();
-  }, [name, currentName, onSave, onClose]);
+  }, [canSave, trimmed, onSave, onClose]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -93,12 +97,13 @@ export default function RenameFolderModal({
         </Text>
         <input
           autoFocus
-          className="w-full bg-bg-primary text-text-primary border border-border rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-accent"
+          className="w-full bg-bg-primary text-text-primary border border-border rounded-md px-3 py-2 focus:outline-hidden focus:ring-2 focus:ring-accent [color-scheme:var(--app-color-scheme)]"
           onChange={(e: any) => setName(e.target.value)}
           onKeyDown={handleKeyDown}
           onFocus={(e) => e.target.select()}
           placeholder={placeholder || t('modals.renameFolder.placeholder')}
-          type="text"
+          type={type}
+          max={type === 'date' ? '9999-12-31' : undefined}
           value={name}
         />
         <div className="flex justify-end gap-3 mt-5">
@@ -110,7 +115,7 @@ export default function RenameFolderModal({
           </button>
           <button
             className="px-4 py-2 rounded-md bg-accent text-button-text font-semibold hover:bg-accent-hover disabled:bg-gray-500 disabled:text-white disabled:cursor-not-allowed transition-colors"
-            disabled={!name.trim() || name.trim() === currentName}
+            disabled={!canSave}
             onClick={handleSave}
           >
             {buttonText || t('modals.renameFolder.save')}

@@ -352,7 +352,9 @@
       "unflagged": "Без отметки"
     },
     "folders": {
+      "changeDate": "Изменить дату",
       "changeIcon": "Изменить значок",
+      "resetDate": "Сбросить дату",
       "confirm": "Подтвердить",
       "copyHere_one": "Копировать {{count}} изображение сюда",
       "copyHere_few": "Копировать {{count}} изображения сюда",

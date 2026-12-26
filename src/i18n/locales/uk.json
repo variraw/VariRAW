@@ -352,7 +352,9 @@
       "unflagged": "Без позначки"
     },
     "folders": {
+      "changeDate": "Змінити дату",
       "changeIcon": "Змінити значок",
+      "resetDate": "Скинути дату",
       "confirm": "Підтвердити",
       "copyHere_one": "Копіювати {{count}} зображення сюди",
       "copyHere_few": "Копіювати {{count}} зображення сюди",

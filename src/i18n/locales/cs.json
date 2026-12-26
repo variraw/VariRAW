@@ -352,7 +352,9 @@
       "unflagged": "Bez příznaku"
     },
     "folders": {
+      "changeDate": "Změnit datum",
       "changeIcon": "Změnit ikonu",
+      "resetDate": "Obnovit datum",
       "confirm": "Potvrdit",
       "copyHere_one": "Zkopírovat snímek sem",
       "copyHere_few": "Zkopírovat {{count}} snímky sem",

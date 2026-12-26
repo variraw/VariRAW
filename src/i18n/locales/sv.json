@@ -350,7 +350,9 @@
       "unflagged": "Oflaggad"
     },
     "folders": {
+      "changeDate": "Ändra datum",
       "changeIcon": "Ändra ikon",
+      "resetDate": "Återställ datum",
       "confirm": "Bekräfta",
       "copyHere_one": "Kopiera bilden hit",
       "copyHere_other": "Kopiera {{count}} bilder hit",

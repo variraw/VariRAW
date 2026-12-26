@@ -514,6 +514,7 @@ export interface UIState {
 
   isCreateFolderModalOpen: boolean;
   isRenameFolderModalOpen: boolean;
+  isFolderDateModalOpen: boolean;
   isRenameFileModalOpen: boolean;
   renameTargetPaths: Array<string>;
   isImportModalOpen: boolean;
@@ -521,6 +522,7 @@ export interface UIState {
   importTargetFolder: string | null;
   importSourcePaths: Array<string>;
   folderActionTarget: string | null;
+  folderActionDate: string;
 
   isCreateAlbumModalOpen: boolean;
   isCreateAlbumGroupModalOpen: boolean;
@@ -608,6 +610,7 @@ export const useUIStore = create<UIState>((set, get) => ({
 
   isCreateFolderModalOpen: false,
   isRenameFolderModalOpen: false,
+  isFolderDateModalOpen: false,
   isRenameFileModalOpen: false,
   renameTargetPaths: [],
   isImportModalOpen: false,
@@ -615,6 +618,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   importTargetFolder: null,
   importSourcePaths: [],
   folderActionTarget: null,
+  folderActionDate: '',
   isCreateAlbumModalOpen: false,
   isCreateAlbumGroupModalOpen: false,
   isRenameAlbumModalOpen: false,

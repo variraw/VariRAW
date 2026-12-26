@@ -350,7 +350,9 @@
       "unflagged": "Nicht markiert"
     },
     "folders": {
+      "changeDate": "Datum ändern",
       "changeIcon": "Symbol ändern",
+      "resetDate": "Datum zurücksetzen",
       "confirm": "Bestätigen",
       "copyHere_one": "Bild hierher kopieren",
       "copyHere_other": "{{count}} Bilder hierher kopieren",

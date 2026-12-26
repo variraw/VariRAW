@@ -354,7 +354,9 @@
       "unflagged": "بدون علامة"
     },
     "folders": {
+      "changeDate": "تغيير التاريخ",
       "changeIcon": "تغيير الأيقونة",
+      "resetDate": "إعادة تعيين التاريخ",
       "confirm": "تأكيد",
       "copyHere_zero": "لا توجد صور لنسخها هنا",
       "copyHere_one": "نسخ الصورة هنا",

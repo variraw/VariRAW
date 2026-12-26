@@ -352,7 +352,9 @@
       "unflagged": "Nežymėta"
     },
     "folders": {
+      "changeDate": "Keisti datą",
       "changeIcon": "Keisti piktogramą",
+      "resetDate": "Atkurti datą",
       "confirm": "Patvirtinti",
       "copyHere_one": "Kopijuoti {{count}} nuotrauką čia",
       "copyHere_few": "Kopijuoti {{count}} nuotraukas čia",

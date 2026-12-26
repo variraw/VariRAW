@@ -350,7 +350,9 @@
       "unflagged": "フラグなし"
     },
     "folders": {
+      "changeDate": "日付を変更",
       "changeIcon": "アイコンを変更",
+      "resetDate": "日付をリセット",
       "confirm": "確認",
       "copyHere_one": "画像をここにコピー",
       "copyHere_other": "{{count}} 枚の画像をここにコピー",

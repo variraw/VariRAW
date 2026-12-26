@@ -350,7 +350,9 @@
       "unflagged": "Bayraksız"
     },
     "folders": {
+      "changeDate": "Tarihi Değiştir",
       "changeIcon": "Simgeyi Değiştir",
+      "resetDate": "Tarihi Sıfırla",
       "confirm": "Onayla",
       "copyHere_one": "Görüntüyü Buraya Kopyala",
       "copyHere_other": "{{count}} Görüntüyü Buraya Kopyala",

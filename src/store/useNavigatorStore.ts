@@ -188,6 +188,16 @@ const reloadTimeline = coalesced(async () => {
 
 export const loadTimeline = () => reloadTimeline();
 
+export const setFolderDate = async (path: string, date: string | null) => {
+  const { appSettings, handleSettingsChange } = useSettingsStore.getState();
+  if (!appSettings) return;
+  const folderDates = { ...appSettings.folderDates };
+  if (date) folderDates[path] = date;
+  else delete folderDates[path];
+  await handleSettingsChange({ ...appSettings, folderDates });
+  await loadTimeline();
+};
+
 const reloadAlbums = coalesced(async () => {
   const albumTree = await load<AlbumItem[]>(Invokes.GetAlbums);
   if (albumTree) useLibraryStore.getState().setLibrary({ albumTree });

@@ -350,7 +350,9 @@
       "unflagged": "Niet gemarkeerd"
     },
     "folders": {
+      "changeDate": "Datum wijzigen",
       "changeIcon": "Pictogram wijzigen",
+      "resetDate": "Datum herstellen",
       "confirm": "Bevestigen",
       "copyHere_one": "Afbeelding hier kopiëren",
       "copyHere_other": "{{count}} afbeeldingen hier kopiëren",

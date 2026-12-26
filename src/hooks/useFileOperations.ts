@@ -304,8 +304,16 @@ export function useFileOperations(
             settingsChanged = true;
           }
 
+          const folderDates = Object.entries(appSettings?.folderDates ?? {});
+          if (folderDates.some(([path]) => isInRenamedFolder(path))) {
+            newAppSettings.folderDates = Object.fromEntries(
+              folderDates.map(([path, date]) => [renamePath(path), date]),
+            );
+            settingsChanged = true;
+          }
+
           if (settingsChanged) {
-            handleSettingsChange(newAppSettings);
+            await handleSettingsChange(newAppSettings);
           }
 
           await refreshAllFolderTrees();

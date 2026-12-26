@@ -350,7 +350,9 @@
       "unflagged": "플래그 없음"
     },
     "folders": {
+      "changeDate": "날짜 변경",
       "changeIcon": "아이콘 변경",
+      "resetDate": "날짜 초기화",
       "confirm": "확인",
       "copyHere_one": "여기에 이미지 복사",
       "copyHere_other": "여기에 이미지 {{count}}개 복사",

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { closeMergeModal, useUIStore } from '../../store/useUIStore';
 import { useLibraryStore } from '../../store/useLibraryStore';
 import { useSettingsStore } from '../../store/useSettingsStore';
+import { setFolderDate } from '../../store/useNavigatorStore';
 import { useProcessStore } from '../../store/useProcessStore';
 import CopyPasteSettingsModal from './CopyPasteSettingsModal';
 import MergeModal from './MergeModal';
@@ -45,10 +46,12 @@ export default function AppModals(props: AppModalsProps) {
   const {
     isCreateFolderModalOpen,
     isRenameFolderModalOpen,
+    isFolderDateModalOpen,
     isRenameFileModalOpen,
     isImportModalOpen,
     isCopyPasteSettingsModalOpen,
     folderActionTarget,
+    folderActionDate,
     renameTargetPaths,
     importSourcePaths,
     isCreateAlbumModalOpen,
@@ -64,10 +67,12 @@ export default function AppModals(props: AppModalsProps) {
     useShallow((state) => ({
       isCreateFolderModalOpen: state.isCreateFolderModalOpen,
       isRenameFolderModalOpen: state.isRenameFolderModalOpen,
+      isFolderDateModalOpen: state.isFolderDateModalOpen,
       isRenameFileModalOpen: state.isRenameFileModalOpen,
       isImportModalOpen: state.isImportModalOpen,
       isCopyPasteSettingsModalOpen: state.isCopyPasteSettingsModalOpen,
       folderActionTarget: state.folderActionTarget,
+      folderActionDate: state.folderActionDate,
       renameTargetPaths: state.renameTargetPaths,
       importSourcePaths: state.importSourcePaths,
       isCreateAlbumModalOpen: state.isCreateAlbumModalOpen,
@@ -141,6 +146,14 @@ export default function AppModals(props: AppModalsProps) {
         isOpen={isRenameFolderModalOpen}
         onClose={() => setUI({ isRenameFolderModalOpen: false })}
         onSave={props.handleRenameFolder}
+      />
+      <RenameFolderModal
+        currentName={folderActionDate}
+        isOpen={isFolderDateModalOpen}
+        onClose={() => setUI({ isFolderDateModalOpen: false })}
+        onSave={(date) => folderActionTarget && void setFolderDate(folderActionTarget, date)}
+        title={t('contextMenus.folders.changeDate')}
+        type="date"
       />
       <CreateFolderModal
         isOpen={isCreateAlbumModalOpen}

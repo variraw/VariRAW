@@ -384,7 +384,7 @@ const refreshFolders = async () => {
   await refreshOpenList();
 };
 
-const followFolderMove = (from: string, to: string) => {
+const followFolderMove = async (from: string, to: string) => {
   const { currentFolderPath, expandedFolders, setLibrary } = useLibraryStore.getState();
   setLibrary({
     expandedFolders: new Set([...expandedFolders].map((path) => relocatedPath(path, from, to))),
@@ -394,8 +394,13 @@ const followFolderMove = (from: string, to: string) => {
   });
   const { appSettings, handleSettingsChange } = useSettingsStore.getState();
   const pins: string[] = appSettings?.pinnedFolders ?? [];
-  if (appSettings && pins.some((pin) => isPathWithin(pin, from))) {
-    handleSettingsChange({ ...appSettings, pinnedFolders: pins.map((pin) => relocatedPath(pin, from, to)) });
+  const folderDates = Object.entries(appSettings?.folderDates ?? {});
+  if (appSettings && [...pins, ...folderDates.map(([path]) => path)].some((path) => isPathWithin(path, from))) {
+    await handleSettingsChange({
+      ...appSettings,
+      pinnedFolders: pins.map((pin) => relocatedPath(pin, from, to)),
+      folderDates: Object.fromEntries(folderDates.map(([path, date]) => [relocatedPath(path, from, to), date])),
+    });
   }
 };
 
@@ -457,7 +462,7 @@ export const moveFolder = async (source: string, destination: string) => {
       to = await invoke<string>(Invokes.MoveFolder, { path: from, destination: into });
       return [to];
     });
-    followFolderMove(from, to);
+    await followFolderMove(from, to);
     await refreshFolders();
     return to;
   };

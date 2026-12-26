@@ -351,7 +351,9 @@
       "unflagged": "Sense marca"
     },
     "folders": {
+      "changeDate": "Canviar data",
       "changeIcon": "Canviar icona",
+      "resetDate": "Restablir data",
       "confirm": "Confirmar",
       "copyHere_one": "Copiar imatge aquí",
       "copyHere_many": "Copiar {{count}} imatges aquí",

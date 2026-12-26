@@ -155,6 +155,7 @@ fn timeline() -> Result<Vec<TimelineFolder>, String> {
         .into_iter()
         .map(|root| (root.id.clone(), root))
         .collect();
+    let mut folder_dates = index::current_settings().folder_dates;
     let mut folders: Vec<TimelineFolder> = dirs
         .into_iter()
         .filter_map(|dir| {
@@ -163,8 +164,10 @@ fn timeline() -> Result<Vec<TimelineFolder>, String> {
             if roots::locate_dir(&path)?.0.id != root.id {
                 return None;
             }
-            let date = match (dir.captured, dir.modified) {
-                (Some(captured), _) => captured,
+            let path_text = path.to_string_lossy().into_owned();
+            let own_date = folder_dates.remove(&path_text);
+            let date = match (own_date.or(dir.captured), dir.modified) {
+                (Some(date), _) => date,
                 (None, Some(modified)) => {
                     timeline_date(DateTime::from_timestamp_nanos(modified).into())
                 }
@@ -173,7 +176,7 @@ fn timeline() -> Result<Vec<TimelineFolder>, String> {
             };
             Some(TimelineFolder {
                 name: roots::folder_name(&path),
-                path: path.to_string_lossy().into_owned(),
+                path: path_text,
                 date,
                 image_count: dir.image_count,
             })

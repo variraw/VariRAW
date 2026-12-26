@@ -352,7 +352,9 @@
       "unflagged": "Bez oznaczenia"
     },
     "folders": {
+      "changeDate": "Zmień datę",
       "changeIcon": "Zmień ikonę",
+      "resetDate": "Zresetuj datę",
       "confirm": "Potwierdź",
       "copyHere_one": "Skopiuj obraz tutaj",
       "copyHere_few": "Skopiuj {{count}} obrazy tutaj",
