@@ -1815,7 +1815,8 @@
       "sections": {
         "library": "라이브러리",
         "keywords": "키워드",
-        "browseBy": "다음으로 찾아보기"
+        "browseBy": "다음으로 찾아보기",
+        "timeline": "타임라인"
       },
       "views": {
         "all": "모든 사진",

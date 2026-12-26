@@ -1958,7 +1958,8 @@
       "sections": {
         "library": "Библиотека",
         "keywords": "Ключевые слова",
-        "browseBy": "Обзор по"
+        "browseBy": "Обзор по",
+        "timeline": "Хронология"
       },
       "views": {
         "all": "Все фото",

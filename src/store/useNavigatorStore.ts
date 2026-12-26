@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { invoke } from '@tauri-apps/api/core';
 import { Invokes } from '../types/invokes';
 import { AlbumItem } from '../types/library';
-import { Facet, FacetKind, LibraryCounts, LibraryView, LibraryViewKind } from '../types/navigator';
+import { Facet, FacetKind, LibraryCounts, LibraryView, LibraryViewKind, TimelineFolder } from '../types/navigator';
 import { KeywordNode, LibraryChangedEvent, LibraryRootInfo as LibraryRoot } from '../types/organize';
 import { SearchCriteria, findAlbum, useLibraryStore } from './useLibraryStore';
 import { loadKeywordTree } from './useOrganizeStore';
@@ -29,6 +29,7 @@ interface NavigatorActions {
 interface NavigatorState {
   roots: LibraryRoot[] | null;
   counts: LibraryCounts | null;
+  timeline: TimelineFolder[];
   facets: Partial<Record<FacetKind, Facet[]>>;
   facetKinds: FacetKind[] | null;
   areFacetKindsStale: boolean;
@@ -42,6 +43,7 @@ interface NavigatorState {
 export const useNavigatorStore = create<NavigatorState>(() => ({
   roots: null,
   counts: null,
+  timeline: [],
   facets: {},
   facetKinds: null,
   areFacetKindsStale: false,
@@ -178,6 +180,13 @@ const reloadCounts = coalesced(async () => {
 });
 
 export const loadCounts = () => reloadCounts();
+
+const reloadTimeline = coalesced(async () => {
+  const timeline = await load<TimelineFolder[]>(Invokes.LibraryTimeline);
+  if (timeline) useNavigatorStore.setState({ timeline });
+});
+
+export const loadTimeline = () => reloadTimeline();
 
 const reloadAlbums = coalesced(async () => {
   const albumTree = await load<AlbumItem[]>(Invokes.GetAlbums);

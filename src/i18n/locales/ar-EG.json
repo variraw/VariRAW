@@ -2094,7 +2094,8 @@
       "sections": {
         "library": "المكتبة",
         "keywords": "الوسوم",
-        "browseBy": "الاستعراض حسب"
+        "browseBy": "الاستعراض حسب",
+        "timeline": "الخط الزمني"
       },
       "views": {
         "all": "كل الصور",

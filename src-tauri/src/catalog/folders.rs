@@ -1,4 +1,6 @@
 use crate::catalog::index::{self, roots, scanner, watcher};
+use crate::catalog::keywords::{text, unavailable};
+use chrono::{DateTime, Local};
 use serde::Serialize;
 use std::collections::HashMap;
 use std::path::Path;
@@ -15,6 +17,24 @@ pub struct LibraryRoot {
     state: &'static str,
     photo_count: u64,
     scanning: bool,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TimelineFolder {
+    name: String,
+    path: String,
+    date: String,
+    image_count: u64,
+}
+
+struct TimelineDir {
+    root_id: String,
+    rel_path: String,
+    image_count: u64,
+    captured: Option<String>,
+    modified: Option<i64>,
+    has_subdirs: bool,
 }
 
 pub fn start() {
@@ -93,6 +113,81 @@ pub async fn library_roots() -> Result<Vec<LibraryRoot>, String> {
     tauri::async_runtime::spawn_blocking(list)
         .await
         .map_err(|e| e.to_string())
+}
+
+fn timeline_date(time: DateTime<Local>) -> String {
+    time.format("%Y-%m-%d %H:%M:%S").to_string()
+}
+
+fn created_date(path: &Path) -> Option<String> {
+    let metadata = path.metadata().ok()?;
+    let created = metadata.created().or_else(|_| metadata.modified()).ok()?;
+    Some(timeline_date(created.into()))
+}
+
+fn timeline() -> Result<Vec<TimelineFolder>, String> {
+    let index = index::get().ok_or_else(unavailable)?;
+    index::barrier();
+    let dirs: Vec<TimelineDir> = index
+        .read(|conn| {
+            conn.prepare(
+                "SELECT d.root_id, d.rel_path, d.photo_count, min(i.capture_time), min(f.mtime),
+                   EXISTS(SELECT 1 FROM dirs c WHERE c.parent_id = d.dir_id)
+                 FROM dirs d JOIN roots r ON r.root_id = d.root_id
+                 LEFT JOIN files f ON f.dir_id = d.dir_id AND f.kind IN ('photo', 'video')
+                 LEFT JOIN images i ON i.file_id = f.file_id
+                 WHERE r.kind = 'library' GROUP BY d.dir_id",
+            )?
+            .query_map([], |row| {
+                Ok(TimelineDir {
+                    root_id: row.get(0)?,
+                    rel_path: row.get(1)?,
+                    image_count: row.get::<_, i64>(2)? as u64,
+                    captured: row.get(3)?,
+                    modified: row.get(4)?,
+                    has_subdirs: row.get(5)?,
+                })
+            })?
+            .collect()
+        })
+        .map_err(text)?;
+    let roots: HashMap<String, _> = roots::library_roots()
+        .into_iter()
+        .map(|root| (root.id.clone(), root))
+        .collect();
+    let mut folders: Vec<TimelineFolder> = dirs
+        .into_iter()
+        .filter_map(|dir| {
+            let root = roots.get(&dir.root_id)?;
+            let path = roots::dir_path(&root.mount, &dir.rel_path);
+            if roots::locate_dir(&path)?.0.id != root.id {
+                return None;
+            }
+            let date = match (dir.captured, dir.modified) {
+                (Some(captured), _) => captured,
+                (None, Some(modified)) => {
+                    timeline_date(DateTime::from_timestamp_nanos(modified).into())
+                }
+                (None, None) if dir.has_subdirs || !root.is_online() => return None,
+                (None, None) => created_date(&path)?,
+            };
+            Some(TimelineFolder {
+                name: roots::folder_name(&path),
+                path: path.to_string_lossy().into_owned(),
+                date,
+                image_count: dir.image_count,
+            })
+        })
+        .collect();
+    folders.sort_by(|a, b| b.date.cmp(&a.date).then_with(|| a.path.cmp(&b.path)));
+    Ok(folders)
+}
+
+#[tauri::command]
+pub async fn library_timeline() -> Result<Vec<TimelineFolder>, String> {
+    tauri::async_runtime::spawn_blocking(timeline)
+        .await
+        .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]

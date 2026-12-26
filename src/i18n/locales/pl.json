@@ -1958,7 +1958,8 @@
       "sections": {
         "library": "Biblioteka",
         "keywords": "Słowa kluczowe",
-        "browseBy": "Przeglądaj według"
+        "browseBy": "Przeglądaj według",
+        "timeline": "Oś czasu"
       },
       "views": {
         "all": "Wszystkie zdjęcia",

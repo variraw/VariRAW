@@ -1958,7 +1958,8 @@
       "sections": {
         "library": "Knihovna",
         "keywords": "Klíčová slova",
-        "browseBy": "Procházet podle"
+        "browseBy": "Procházet podle",
+        "timeline": "Časová osa"
       },
       "views": {
         "all": "Všechny fotky",

@@ -1815,7 +1815,8 @@
       "sections": {
         "library": "Thư viện",
         "keywords": "Từ khóa",
-        "browseBy": "Duyệt theo"
+        "browseBy": "Duyệt theo",
+        "timeline": "Dòng thời gian"
       },
       "views": {
         "all": "Tất cả ảnh",

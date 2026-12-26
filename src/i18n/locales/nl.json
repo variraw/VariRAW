@@ -1822,7 +1822,8 @@
       "sections": {
         "library": "Bibliotheek",
         "keywords": "Trefwoorden",
-        "browseBy": "Bladeren op"
+        "browseBy": "Bladeren op",
+        "timeline": "Tijdlijn"
       },
       "views": {
         "all": "Alle foto's",

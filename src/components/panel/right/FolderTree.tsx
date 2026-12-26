@@ -30,7 +30,13 @@ import { useShallow } from 'zustand/react/shallow';
 import { useLibraryStore } from '../../../store/useLibraryStore';
 import { DEFAULT_OPEN_SECTIONS, toggleOpenSection, useSettingsStore } from '../../../store/useSettingsStore';
 import { useUIStore } from '../../../store/useUIStore';
-import { OPENED_ALBUM_ID, isAlbumInside, useNavigatorStore, useTargetAlbumId } from '../../../store/useNavigatorStore';
+import {
+  OPENED_ALBUM_ID,
+  isAlbumInside,
+  loadTimeline,
+  useNavigatorStore,
+  useTargetAlbumId,
+} from '../../../store/useNavigatorStore';
 import { AlbumItem, SortDirection, type FolderNode } from '../../../types/library';
 import { LibraryRootInfo as LibraryRoot } from '../../../types/organize';
 import { useOrganizeStore } from '../../../store/useOrganizeStore';
@@ -47,6 +53,7 @@ import {
   RowToggle,
   ROW_SPACER,
   SectionAction,
+  SectionBody,
   SectionHeader,
   rowClassName,
 } from './NavigatorParts';
@@ -107,6 +114,7 @@ interface VisibleProps {
 const NO_PINNED_FOLDERS: string[] = [];
 const NO_FOLDER_ICONS: Record<string, string> = {};
 const NO_ROOTS: LibraryRoot[] = [];
+const NO_EXPANDED_FOLDERS = new Set<string>();
 const LIBRARY_COLLAPSED = 'libraryCollapsed';
 const ALBUMS_ROOT_DROP = {
   id: 'albums-root',
@@ -800,6 +808,87 @@ const TreeNode = memo(function TreeNode({
   );
 });
 
+interface TimelineSectionProps extends Omit<
+  TreeNodeProps,
+  'sectionId' | 'expandedFolders' | 'isExpanded' | 'node' | 'root' | 'isTopLevel'
+> {
+  isOpen: boolean;
+  onToggleSection(): void;
+  roots: LibraryRoot[];
+  searchQuery: string;
+  hasImageCounts: boolean;
+}
+
+function TimelineSection({
+  isOpen,
+  onToggleSection,
+  roots,
+  searchQuery,
+  hasImageCounts,
+  ...nodeProps
+}: TimelineSectionProps) {
+  const { t } = useTranslation();
+  const timeline = useNavigatorStore((state) => state.timeline);
+  const counts = useNavigatorStore((state) => state.counts);
+  const folderTrees = useLibraryStore((state) => state.folderTrees);
+
+  useEffect(() => {
+    if (isOpen) void loadTimeline();
+  }, [isOpen, roots, counts, folderTrees]);
+
+  const years = useMemo(() => {
+    const query = searchQuery.toLowerCase();
+    const groups: Array<{ year: string; nodes: FolderNode[] }> = [];
+    timeline.forEach(({ name, path, date, imageCount }) => {
+      if (!name.toLowerCase().includes(query)) return;
+      const year = date.slice(0, 4);
+      if (groups.at(-1)?.year !== year) groups.push({ year, nodes: [] });
+      groups.at(-1)?.nodes.push({
+        name,
+        path,
+        children: [],
+        isDir: true,
+        imageCount: hasImageCounts ? imageCount : 0,
+      });
+    });
+    return groups;
+  }, [timeline, searchQuery, hasImageCounts]);
+
+  if (roots.length === 0) return null;
+
+  return (
+    <>
+      <div>
+        <SectionHeader title={t('library.navigator.sections.timeline')} isOpen={isOpen} onToggle={onToggleSection} />
+      </div>
+      <SectionBody isOpen={isOpen}>
+        {years.map(({ year, nodes }) => (
+          <div key={year}>
+            <Text as="div" variant={TextVariants.small} weight={TextWeights.semibold} className="px-1.5 pt-2 pb-1">
+              {year}
+            </Text>
+            {nodes.map((node) => {
+              const root = rootContaining(roots, node.path);
+              return (
+                <TreeNode
+                  key={node.path}
+                  {...nodeProps}
+                  sectionId="timeline"
+                  expandedFolders={NO_EXPANDED_FOLDERS}
+                  isExpanded={false}
+                  node={node}
+                  root={root}
+                  isTopLevel={!!root && samePath(root.path, node.path)}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </SectionBody>
+    </>
+  );
+}
+
 function FolderTree({
   isResizing,
   onContextMenu,
@@ -939,6 +1028,11 @@ function FolderTree({
       isSearching &&
       state.keywordTreeLoaded &&
       filterKeywords(state.keywordTree, trimmedQuery.toLowerCase()).length > 0,
+  );
+
+  const hasVisibleTimeline = useNavigatorStore(
+    (state) =>
+      isSearching && state.timeline.some(({ name }) => name.toLowerCase().includes(trimmedQuery.toLowerCase())),
   );
 
   const libraryTrees = useMemo(() => {
@@ -1421,11 +1515,29 @@ function FolderTree({
               />
             </CountsVisible.Provider>
 
+            <TimelineSection
+              isOpen={openSections.includes('timeline')}
+              onToggleSection={() => toggleOpenSection('timeline')}
+              roots={roots}
+              searchQuery={isSearching ? trimmedQuery : ''}
+              hasImageCounts={showImageCounts}
+              onContextMenu={onContextMenu}
+              onFolderSelect={onFolderSelect}
+              onToggle={onToggleFolder}
+              selectedPath={selectedPath}
+              pinnedFolders={pinnedFolders}
+              showImageCounts={showCounts}
+              isInstantTransition={isInstantTransition}
+              folderIcons={folderIcons}
+              isLayoutDragging={isLayoutDragging}
+            />
+
             {!filteredTrees.length &&
               !hasVisiblePinnedTrees &&
               !hasVisibleAlbums &&
               !hasVisibleProjects &&
               !hasVisibleKeywords &&
+              !hasVisibleTimeline &&
               isSearching && <Text className="p-2 text-center">{t('library.folders.noFoldersFound')}</Text>}
           </div>
         </LayoutGroup>

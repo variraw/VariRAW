@@ -562,6 +562,7 @@ pub fn note_paths_moved(moves: &[(PathBuf, PathBuf)]) {
     submit_ordered(moves.len(), move |conn, seq| {
         rows::apply_moves(conn, seq, &moves)
     });
+    crate::catalog::changed("counts");
 }
 
 pub fn note_paths_deleted(paths: &[PathBuf]) {
@@ -572,6 +573,7 @@ pub fn note_paths_deleted(paths: &[PathBuf]) {
     submit_ordered(paths.len(), move |conn, seq| {
         rows::apply_deletes(conn, seq, &paths)
     });
+    crate::catalog::changed("counts");
 }
 
 pub fn xmp_state(xmp_path: &Path) -> Option<XmpState> {

@@ -309,7 +309,11 @@ fn announce(dir: &Path, refreshed: &Refreshed, new_media: bool) -> bool {
     if refreshed.needs_fill {
         super::scanner::schedule_folder(dir, false);
     }
-    changed || !refreshed.removed.is_empty()
+    let changed = changed || !refreshed.removed.is_empty();
+    if changed {
+        crate::catalog::changed("counts");
+    }
+    changed
 }
 
 fn pass_targets() -> Vec<(Arc<Root>, String)> {

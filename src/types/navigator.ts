@@ -21,3 +21,10 @@ export interface Facet {
   count: number;
   children?: Facet[];
 }
+
+export interface TimelineFolder {
+  name: string;
+  path: string;
+  date: string;
+  imageCount: number;
+}

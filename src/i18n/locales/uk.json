@@ -1958,7 +1958,8 @@
       "sections": {
         "library": "Бібліотека",
         "keywords": "Ключові слова",
-        "browseBy": "Огляд за"
+        "browseBy": "Огляд за",
+        "timeline": "Хронологія"
       },
       "views": {
         "all": "Усі фото",

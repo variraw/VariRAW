@@ -819,6 +819,7 @@ pub fn run() {
             library::tagging::remove_keywords_for_paths,
             catalog::background::note_user_activity,
             catalog::folders::library_roots,
+            catalog::folders::library_timeline,
             catalog::folders::library_rescan,
             catalog::jobs::library_cancel_job,
             catalog::query::library_query,

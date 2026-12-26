@@ -202,6 +202,7 @@ export enum Invokes {
   VideoHistoryLoad = 'video_history_load',
   VideoHistorySave = 'video_history_save',
   LibraryRoots = 'library_roots',
+  LibraryTimeline = 'library_timeline',
   LibraryRescan = 'library_rescan',
   LibraryCancelJob = 'library_cancel_job',
   KeywordTree = 'keyword_tree',

@@ -1890,7 +1890,8 @@
       "sections": {
         "library": "Biblioteca",
         "keywords": "Paraules clau",
-        "browseBy": "Navega per"
+        "browseBy": "Navega per",
+        "timeline": "Cronologia"
       },
       "views": {
         "all": "Totes les fotos",

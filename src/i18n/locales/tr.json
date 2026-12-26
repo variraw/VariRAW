@@ -1822,7 +1822,8 @@
       "sections": {
         "library": "Kitaplık",
         "keywords": "Anahtar Kelimeler",
-        "browseBy": "Göz at"
+        "browseBy": "Göz at",
+        "timeline": "Zaman Çizelgesi"
       },
       "views": {
         "all": "Tüm fotoğraflar",

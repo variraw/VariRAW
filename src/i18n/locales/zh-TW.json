@@ -1815,7 +1815,8 @@
       "sections": {
         "library": "圖庫",
         "keywords": "關鍵字",
-        "browseBy": "瀏覽方式"
+        "browseBy": "瀏覽方式",
+        "timeline": "時間軸"
       },
       "views": {
         "all": "所有照片",

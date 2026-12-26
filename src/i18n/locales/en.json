@@ -1822,7 +1822,8 @@
       "sections": {
         "library": "Library",
         "keywords": "Keywords",
-        "browseBy": "Browse by"
+        "browseBy": "Browse by",
+        "timeline": "Timeline"
       },
       "views": {
         "all": "All photos",

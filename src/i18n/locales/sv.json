@@ -1822,7 +1822,8 @@
       "sections": {
         "library": "Bibliotek",
         "keywords": "Nyckelord",
-        "browseBy": "Bläddra efter"
+        "browseBy": "Bläddra efter",
+        "timeline": "Tidslinje"
       },
       "views": {
         "all": "Alla foton",

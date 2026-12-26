@@ -1890,7 +1890,8 @@
       "sections": {
         "library": "Biblioteca",
         "keywords": "Palavras-chave",
-        "browseBy": "Navegar por"
+        "browseBy": "Navegar por",
+        "timeline": "Linha do tempo"
       },
       "views": {
         "all": "Todas as fotos",

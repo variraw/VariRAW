@@ -1958,7 +1958,8 @@
       "sections": {
         "library": "Biblioteka",
         "keywords": "Raktažodžiai",
-        "browseBy": "Naršyti pagal"
+        "browseBy": "Naršyti pagal",
+        "timeline": "Laiko juosta"
       },
       "views": {
         "all": "Visos nuotraukos",

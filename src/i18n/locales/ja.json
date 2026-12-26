@@ -1815,7 +1815,8 @@
       "sections": {
         "library": "ライブラリ",
         "keywords": "キーワード",
-        "browseBy": "条件で参照"
+        "browseBy": "条件で参照",
+        "timeline": "タイムライン"
       },
       "views": {
         "all": "すべての写真",

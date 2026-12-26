@@ -1815,7 +1815,8 @@
       "sections": {
         "library": "图库",
         "keywords": "关键字",
-        "browseBy": "浏览方式"
+        "browseBy": "浏览方式",
+        "timeline": "时间线"
       },
       "views": {
         "all": "所有照片",
