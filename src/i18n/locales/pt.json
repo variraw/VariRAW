@@ -1111,8 +1111,10 @@
       "vc": "CV"
     },
     "variations": {
+      "back": "Voltar",
       "fit": "Ajustar",
       "next": "Avançar",
+      "stepSize": "Tamanho do passo",
       "title": "Variações"
     },
     "viewer": {

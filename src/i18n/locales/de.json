@@ -1063,8 +1063,10 @@
       "vc": "VK"
     },
     "variations": {
+      "back": "Zurück",
       "fit": "Einpassen",
       "next": "Weiter",
+      "stepSize": "Schrittweite",
       "title": "Variationen"
     },
     "viewer": {

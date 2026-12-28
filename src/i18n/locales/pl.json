@@ -1159,8 +1159,10 @@
       "vc": "VC"
     },
     "variations": {
+      "back": "Wstecz",
       "fit": "Dopasuj",
       "next": "Dalej",
+      "stepSize": "Wielkość kroku",
       "title": "Wariacje"
     },
     "viewer": {

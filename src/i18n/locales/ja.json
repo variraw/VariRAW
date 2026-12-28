@@ -1063,8 +1063,10 @@
       "vc": "仮想"
     },
     "variations": {
+      "back": "戻る",
       "fit": "全体表示",
       "next": "次へ",
+      "stepSize": "ステップ幅",
       "title": "バリエーション"
     },
     "viewer": {

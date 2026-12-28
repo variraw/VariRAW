@@ -1063,8 +1063,10 @@
       "vc": "VC"
     },
     "variations": {
+      "back": "Back",
       "fit": "Fit",
       "next": "Next",
+      "stepSize": "Step Size",
       "title": "Variations"
     },
     "viewer": {

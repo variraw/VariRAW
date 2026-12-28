@@ -1063,8 +1063,10 @@
       "vc": "VC"
     },
     "variations": {
+      "back": "返回",
       "fit": "符合",
       "next": "下一步",
+      "stepSize": "步長",
       "title": "變體"
     },
     "viewer": {

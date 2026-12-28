@@ -1063,8 +1063,10 @@
       "vc": "VC"
     },
     "variations": {
+      "back": "뒤로",
       "fit": "맞춤",
       "next": "다음",
+      "stepSize": "단계 크기",
       "title": "베리에이션"
     },
     "viewer": {

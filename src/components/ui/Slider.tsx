@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo, memo, RefObject } from 'react';
+import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { GLOBAL_KEYS } from '../../types/ui';
 import { useEditorStore } from '../../store/useEditorStore';
@@ -751,7 +752,9 @@ const Slider = ({
               data-tooltip={disabled ? undefined : t('ui.slider.clickToEdit')}
             >
               {valueText(numericValue)}
-              {suffix && <span className="text-[10px] align-top inline ml-0.5">{suffix}</span>}
+              {suffix && (
+                <span className={clsx('inline ml-0.5', suffix !== '%' && 'text-[10px] align-top')}>{suffix}</span>
+              )}
             </span>
           )}
         </div>

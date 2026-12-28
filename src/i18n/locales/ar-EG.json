@@ -1255,8 +1255,10 @@
       "vc": "VC"
     },
     "variations": {
+      "back": "رجوع",
       "fit": "ملاءمة",
       "next": "التالي",
+      "stepSize": "حجم الخطوة",
       "title": "التنويعات"
     },
     "viewer": {

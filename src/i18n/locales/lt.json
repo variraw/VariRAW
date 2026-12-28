@@ -1159,8 +1159,10 @@
       "vc": "VK"
     },
     "variations": {
+      "back": "Atgal",
       "fit": "Talpinti",
       "next": "Toliau",
+      "stepSize": "Žingsnio dydis",
       "title": "Variacijos"
     },
     "viewer": {

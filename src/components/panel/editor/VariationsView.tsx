@@ -8,7 +8,7 @@ import { isPreviewInterrupted, renderPreviewUrl, type ImageRegion } from '../../
 import { debouncedSetHistory, useEditorActions } from '../../../hooks/useEditorActions';
 import { croppedImageSize, useEditorStore } from '../../../store/useEditorStore';
 import { useSettingsStore } from '../../../store/useSettingsStore';
-import { useUIStore } from '../../../store/useUIStore';
+import { useUIStore, type VariationSelection } from '../../../store/useUIStore';
 import { Panel } from '../../../types/ui';
 import {
   Adjustments,
@@ -75,16 +75,16 @@ export const VARIATION_SECTIONS = [
   },
 ] as const;
 
-const VARIATION_PARAMETERS = VARIATION_SECTIONS.flatMap((section) => [...section.parameters]);
-type VariationParameter = (typeof VARIATION_PARAMETERS)[number];
+export const VARIATION_PARAMETERS = VARIATION_SECTIONS.flatMap((section) => [...section.parameters]);
+export type VariationParameter = (typeof VARIATION_PARAMETERS)[number];
 
+export const COLOR_ONLY_VARIATIONS: string[] = [ColorAdjustment.Vibrance, ColorAdjustment.Saturation];
 const BUTTON_CLASS = 'h-8 py-0! px-3! text-sm! font-medium!';
 const GRID_SIZE = 3;
 const GRID_GAP_PX = 8;
 const MAX_ZOOM_PERCENT = 2;
 const RENDER_DELAY_MS = 150;
 const FULL_REGION: ImageRegion = [0, 0, 1, 1];
-const STEP = 0.2;
 const TILE_OFFSETS = Array.from(
   { length: GRID_SIZE * GRID_SIZE },
   (_, index) => index - (GRID_SIZE * GRID_SIZE - 1) / 2,
@@ -103,13 +103,37 @@ let renderQueue = Promise.resolve();
 const isWhiteBalance = (id: string): id is keyof WhiteBalance =>
   id === ColorAdjustment.Temperature || id === ColorAdjustment.Tint;
 
-const variationValue = (
+export const variationStep = ({ id }: VariationParameter) => (isWhiteBalance(id) ? 5 : 20);
+
+export const adjacentVariation = (parameter: VariationParameter, direction: 1 | -1, skipped: string[]) => {
+  const index = VARIATION_PARAMETERS.indexOf(parameter);
+  return direction === 1
+    ? VARIATION_PARAMETERS.slice(index + 1).find(({ id }) => !skipped.includes(id))
+    : VARIATION_PARAMETERS.slice(0, index).findLast(({ id }) => !skipped.includes(id));
+};
+
+export const useVariationState = () => {
+  const stored = useUIStore((state) => state.variationSkipped);
+  const parameterId = useUIStore((state) => state.variationParameter);
+  const isMonochrome = useEditorStore((state) => !!state.adjustments.monochromeEnabled);
+  const skipped = isMonochrome ? [...stored, ...COLOR_ONLY_VARIATIONS] : stored;
+  const parameter = VARIATION_PARAMETERS.find(({ id }) => id === parameterId)!;
+  const active = skipped.includes(parameterId)
+    ? (adjacentVariation(parameter, 1, skipped) ?? adjacentVariation(parameter, -1, skipped)!)
+    : parameter;
+  return { active, skipped };
+};
+
+export const selectedVariation = (selection: VariationSelection | null, current: number) =>
+  selection?.from === current ? selection.value : current;
+
+export const variationValue = (
   adjustments: Adjustments,
   { id }: VariationParameter,
   asShotWhiteBalance: WhiteBalance | undefined,
 ): number => (isWhiteBalance(id) ? getRelativeWhiteBalance(asShotWhiteBalance, adjustments)[id] : adjustments[id] || 0);
 
-const withVariation = (
+export const withVariation = (
   adjustments: Adjustments,
   { id, tool }: VariationParameter,
   asShotWhiteBalance: WhiteBalance | undefined,
@@ -268,10 +292,11 @@ function VariationTile({ isSelected, label, onSelect, parameter, rect, target, v
 interface VariationsGridProps {
   onViewChange(update: (view: ViewerView) => ViewerView): void;
   parameter: VariationParameter;
+  skipped: string[];
   view: ViewerView;
 }
 
-function VariationsGrid({ onViewChange, parameter, view: storedView }: VariationsGridProps) {
+function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: VariationsGridProps) {
   const { t, i18n } = useTranslation();
   const { setAdjustments } = useEditorActions();
   const current = useEditorStore((state) =>
@@ -279,7 +304,10 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
   );
   const isReady = useEditorStore((state) => !!state.selectedImage?.isReady);
   const asShotWhiteBalance = useEditorStore((state) => state.selectedImage?.asShotWhiteBalance);
-  const [selection, setSelection] = useState<{ from: number; value: number } | null>(null);
+  const selection = useUIStore((state) => state.variationSelection);
+  const previous = adjacentVariation(parameter, -1, skipped);
+  const step = useUIStore((state) => state.variationSteps[parameter.id] ?? variationStep(parameter));
+  const [gridStep, setGridStep] = useState(step);
 
   const image = useEditorStore(
     useShallow((state) =>
@@ -301,6 +329,8 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
   const rect = cell && image ? viewRect(view, cell, image) : null;
   const actualPixelsZoom = cell && image ? maxZoom(cell, image) : 1;
 
+  useLayoutEffect(() => () => useUIStore.getState().setUI({ variationSelection: null }), []);
+
   useLayoutEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -312,6 +342,11 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
     observer.observe(grid);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setGridStep(step), RENDER_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [step]);
 
   useEffect(() => {
     if (!cell || !image) return;
@@ -370,23 +405,26 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
   const isStopScale = parameter.id === BasicAdjustment.Exposure || parameter.id === BasicAdjustment.Brightness;
   const max = isStopScale ? 5 : 100;
   const percentBase = isStopScale ? 1 : 100;
-  const center = selection?.from === current ? selection.value : current;
+  const center = selectedVariation(selection, current);
   const percent = new Intl.NumberFormat(i18n.language, {
     maximumFractionDigits: 0,
     signDisplay: 'exceptZero',
     style: 'percent',
   });
 
-  const handleNext = () => {
-    const next = VARIATION_PARAMETERS[VARIATION_PARAMETERS.indexOf(parameter) + 1];
+  const commitAndOpen = (next: VariationParameter) => {
     if (center !== current) {
       debouncedSetHistory.flush();
       setAdjustments((prev: Adjustments) => withVariation(prev, parameter, asShotWhiteBalance, center));
       debouncedSetHistory.flush();
     }
-    const { setPanel, setUI } = useUIStore.getState();
-    setUI({ variationParameter: (next ?? VARIATION_PARAMETERS[0]!).id });
-    if (!next) setPanel(Panel.Adjustments);
+    useUIStore.getState().setUI({ variationParameter: next.id });
+  };
+
+  const handleNext = () => {
+    const next = adjacentVariation(parameter, 1, skipped);
+    commitAndOpen(next ?? VARIATION_PARAMETERS.find(({ id }) => !skipped.includes(id))!);
+    if (!next) useUIStore.getState().setPanel(Panel.Adjustments);
   };
 
   return (
@@ -405,7 +443,7 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
         }}
       >
         {TILE_OFFSETS.map((offset) => {
-          const value = tileValue(center, offset, STEP * percentBase, max);
+          const value = tileValue(center, offset, (gridStep / 100) * percentBase, max);
           return value === null ? (
             <div key={`empty${offset}`} />
           ) : (
@@ -413,7 +451,7 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
               key={value}
               isSelected={offset === 0}
               label={percent.format(value / percentBase)}
-              onSelect={() => setSelection({ from: current, value })}
+              onSelect={() => useUIStore.getState().setUI({ variationSelection: { from: current, value } })}
               parameter={parameter}
               rect={rect}
               target={target}
@@ -439,10 +477,10 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
         </Button>
         <Button
           className={`bg-surface text-text-primary ${BUTTON_CLASS}`}
-          onClick={() => setSelection({ from: current, value: 0 })}
-          disabled={!isReady || center === 0}
+          onClick={() => previous && commitAndOpen(previous)}
+          disabled={!isReady || !previous}
         >
-          {t('adjustments.basic.reset')}
+          {t('editor.variations.back')}
         </Button>
         <Button className={BUTTON_CLASS} onClick={handleNext} disabled={!isReady}>
           {t('editor.variations.next')}
@@ -453,11 +491,10 @@ function VariationsGrid({ onViewChange, parameter, view: storedView }: Variation
 }
 
 function PhotoVariations() {
-  const parameterId = useUIStore((state) => state.variationParameter);
-  const parameter = VARIATION_PARAMETERS.find(({ id }) => id === parameterId)!;
+  const { active, skipped } = useVariationState();
   const [view, setView] = useState(FIT_VIEW);
 
-  return <VariationsGrid key={parameterId} onViewChange={setView} parameter={parameter} view={view} />;
+  return <VariationsGrid key={active.id} onViewChange={setView} parameter={active} skipped={skipped} view={view} />;
 }
 
 export default function VariationsView() {

@@ -1063,8 +1063,10 @@
       "vc": "BSA"
     },
     "variations": {
+      "back": "Quay lại",
       "fit": "Vừa khung",
       "next": "Tiếp theo",
+      "stepSize": "Kích thước bước",
       "title": "Biến thể"
     },
     "viewer": {

@@ -1063,8 +1063,10 @@
       "vc": "SK"
     },
     "variations": {
+      "back": "Geri",
       "fit": "Sığdır",
       "next": "İleri",
+      "stepSize": "Adım boyutu",
       "title": "Varyasyonlar"
     },
     "viewer": {
