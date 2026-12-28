@@ -825,6 +825,10 @@ pub struct AppSettings {
     pub folder_icons: Option<HashMap<String, String>>,
     #[serde(default)]
     pub folder_dates: HashMap<String, String>,
+    #[serde(default)]
+    pub variation_skipped: Vec<String>,
+    #[serde(default)]
+    pub variation_steps: HashMap<String, u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_album_id: Option<String>,
     #[serde(default)]
@@ -1091,6 +1095,8 @@ impl Default for AppSettings {
             check_for_updates: Some(true),
             folder_icons: Some(HashMap::new()),
             folder_dates: HashMap::new(),
+            variation_skipped: Vec::new(),
+            variation_steps: HashMap::new(),
             target_album_id: None,
             raw_preprocessing_color_nr: Some(0.5),
             capture_sharpening: Some(100.0),

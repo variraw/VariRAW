@@ -474,8 +474,6 @@ const placePanel = (
   };
 };
 
-type VariationId = BasicAdjustment | ColorAdjustment | DetailsAdjustment;
-
 export interface VariationSelection {
   from: number;
   value: number;
@@ -530,10 +528,8 @@ export interface UIState {
   renderedPanel: Panel | null;
   panelRequest: number;
   slideDirection: number;
-  variationParameter: VariationId;
+  variationParameter: BasicAdjustment | ColorAdjustment | DetailsAdjustment;
   variationSelection: VariationSelection | null;
-  variationSkipped: VariationId[];
-  variationSteps: Partial<Record<VariationId, number>>;
   collapsibleSectionsState: CollapsibleSectionsState;
   isColorGradingExpanded: boolean;
   isColorMixerExpanded: boolean;
@@ -632,8 +628,6 @@ export const useUIStore = create<UIState>((set, get) => ({
   slideDirection: 1,
   variationParameter: BasicAdjustment.Exposure,
   variationSelection: null,
-  variationSkipped: [],
-  variationSteps: {},
   collapsibleSectionsState: { basic: true, color: false, curves: true, details: false, effects: false },
   isColorGradingExpanded: false,
   isColorMixerExpanded: false,

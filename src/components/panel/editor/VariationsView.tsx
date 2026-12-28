@@ -103,7 +103,10 @@ let renderQueue = Promise.resolve();
 const isWhiteBalance = (id: string): id is keyof WhiteBalance =>
   id === ColorAdjustment.Temperature || id === ColorAdjustment.Tint;
 
-export const variationStep = ({ id }: VariationParameter) => (isWhiteBalance(id) ? 5 : 20);
+export const defaultVariationStep = ({ id }: VariationParameter) => (isWhiteBalance(id) ? 5 : 20);
+
+export const useVariationStep = (parameter: VariationParameter) =>
+  useSettingsStore((state) => state.appSettings?.variationSteps?.[parameter.id]) ?? defaultVariationStep(parameter);
 
 export const adjacentVariation = (parameter: VariationParameter, direction: 1 | -1, skipped: string[]) => {
   const index = VARIATION_PARAMETERS.indexOf(parameter);
@@ -113,7 +116,7 @@ export const adjacentVariation = (parameter: VariationParameter, direction: 1 | 
 };
 
 export const useVariationState = () => {
-  const stored = useUIStore((state) => state.variationSkipped);
+  const stored = useSettingsStore((state) => state.appSettings?.variationSkipped) ?? [];
   const parameterId = useUIStore((state) => state.variationParameter);
   const isMonochrome = useEditorStore((state) => !!state.adjustments.monochromeEnabled);
   const skipped = isMonochrome ? [...stored, ...COLOR_ONLY_VARIATIONS] : stored;
@@ -306,8 +309,7 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
   const asShotWhiteBalance = useEditorStore((state) => state.selectedImage?.asShotWhiteBalance);
   const selection = useUIStore((state) => state.variationSelection);
   const previous = adjacentVariation(parameter, -1, skipped);
-  const step = useUIStore((state) => state.variationSteps[parameter.id] ?? variationStep(parameter));
-  const [gridStep, setGridStep] = useState(step);
+  const step = useVariationStep(parameter);
 
   const image = useEditorStore(
     useShallow((state) =>
@@ -342,11 +344,6 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
     observer.observe(grid);
     return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setGridStep(step), RENDER_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [step]);
 
   useEffect(() => {
     if (!cell || !image) return;
@@ -443,7 +440,7 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
         }}
       >
         {TILE_OFFSETS.map((offset) => {
-          const value = tileValue(center, offset, (gridStep / 100) * percentBase, max);
+          const value = tileValue(center, offset, (step / 100) * percentBase, max);
           return value === null ? (
             <div key={`empty${offset}`} />
           ) : (

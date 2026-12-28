@@ -1,4 +1,6 @@
+import { useEffect, useMemo, useState } from 'react';
 import clsx from 'clsx';
+import debounce from 'lodash.debounce';
 import { RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PanelHeader from '../../ui/PanelHeader';
@@ -11,18 +13,22 @@ import {
   VARIATION_PARAMETERS,
   VARIATION_SECTIONS,
   adjacentVariation,
+  defaultVariationStep,
   selectedVariation,
   useVariationState,
-  variationStep,
+  useVariationStep,
   variationValue,
   withVariation,
   type VariationParameter,
 } from '../editor/VariationsView';
 import { debouncedSetHistory, useEditorActions } from '../../../hooks/useEditorActions';
+import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useEditorStore } from '../../../store/useEditorStore';
 import { useUIStore } from '../../../store/useUIStore';
 import { Adjustments } from '../../../utils/adjustments';
 import { TextColors, TextVariants, TextWeights } from '../../../types/typography';
+
+const SAVE_DELAY_MS = 200;
 
 interface VariationRowProps {
   activeId: VariationParameter['id'];
@@ -61,12 +67,16 @@ function VariationRow({ activeId, parameter, skipped }: VariationRowProps) {
   };
 
   const handleToggle = (isEnabled: boolean) => {
-    const { setUI, variationSkipped } = useUIStore.getState();
+    const { setUI } = useUIStore.getState();
+    const { appSettings, handleSettingsChange } = useSettingsStore.getState();
+    if (!appSettings) return;
+    const stored = appSettings.variationSkipped ?? [];
     if (isEnabled) {
-      setUI({ variationParameter: activeId, variationSkipped: variationSkipped.filter((id) => id !== parameter.id) });
+      setUI({ variationParameter: activeId });
+      void handleSettingsChange({ ...appSettings, variationSkipped: stored.filter((id) => id !== parameter.id) });
       return;
     }
-    setUI({ variationSkipped: [...variationSkipped, parameter.id] });
+    void handleSettingsChange({ ...appSettings, variationSkipped: [...stored, parameter.id] });
     const next = adjacentVariation(parameter, 1, skipped) ?? adjacentVariation(parameter, -1, skipped);
     if (isActive && next) setUI({ variationParameter: next.id });
   };
@@ -101,34 +111,55 @@ function VariationRow({ activeId, parameter, skipped }: VariationRowProps) {
   );
 }
 
+function StepSlider({ parameter }: { parameter: VariationParameter }) {
+  const { t } = useTranslation();
+  const [step, setStep] = useState(useVariationStep(parameter));
+  const save = useMemo(
+    () =>
+      debounce((value: number) => {
+        const { appSettings, handleSettingsChange } = useSettingsStore.getState();
+        if (!appSettings) return;
+        void handleSettingsChange({
+          ...appSettings,
+          variationSteps: { ...appSettings.variationSteps, [parameter.id]: value },
+        });
+      }, SAVE_DELAY_MS),
+    [parameter],
+  );
+
+  useEffect(() => () => save.flush(), [save]);
+
+  const handleChange = (value: number) => {
+    setStep(value);
+    save(value);
+  };
+
+  return (
+    <Slider
+      defaultValue={defaultVariationStep(parameter)}
+      fillOrigin="min"
+      label={t('editor.variations.stepSize')}
+      max={50}
+      min={1}
+      onChange={(event) => handleChange(Math.round(Number(event.target.value)))}
+      step={1}
+      suffix="%"
+      value={step}
+    />
+  );
+}
+
 export default function VariationsPanel() {
   const { t } = useTranslation();
   const hasImage = useEditorStore((state) => !!state.selectedImage);
   const { active, skipped } = useVariationState();
-  const storedStep = useUIStore((state) => state.variationSteps[active.id]);
-  const defaultStep = variationStep(active);
-
-  const handleStepChange = (step: number) => {
-    const { setUI, variationSteps } = useUIStore.getState();
-    setUI({ variationSteps: { ...variationSteps, [active.id]: Math.round(step) } });
-  };
 
   return (
     <div className="flex flex-col h-full select-none overflow-hidden">
       <PanelHeader title={t('editor.variations.title')} />
       {hasImage ? (
         <div className="grow overflow-y-auto p-3 custom-scrollbar flex flex-col gap-4">
-          <Slider
-            defaultValue={defaultStep}
-            fillOrigin="min"
-            label={t('editor.variations.stepSize')}
-            max={50}
-            min={1}
-            onChange={(event) => handleStepChange(Number(event.target.value))}
-            step={1}
-            suffix="%"
-            value={storedStep ?? defaultStep}
-          />
+          <StepSlider key={active.id} parameter={active} />
           {VARIATION_SECTIONS.map((section) => (
             <div key={section.id} className="flex flex-col gap-1.5">
               <Text

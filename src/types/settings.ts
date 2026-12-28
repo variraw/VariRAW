@@ -183,6 +183,8 @@ export interface AppSettings {
   openTreeSections?: string[];
   folderIcons?: Record<string, string>;
   folderDates?: Record<string, string>;
+  variationSkipped?: string[];
+  variationSteps?: Record<string, number>;
   targetAlbumId?: string | null;
   exifOverlay?: ExifOverlay;
   language?: string;
