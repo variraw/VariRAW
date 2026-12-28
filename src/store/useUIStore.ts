@@ -8,7 +8,7 @@ import { ImageFile, DEFAULT_MERGE_SETTINGS, MergeKind, MergePreview, MergeSettin
 import { Panel, UiVisibility, PanelRegion, CollapsibleSectionsState } from '../types/ui';
 import { WorkspaceState } from '../types/settings';
 import { useEditorStore } from './useEditorStore';
-import { BasicAdjustment, pickCropGeometry } from '../utils/adjustments';
+import { BasicAdjustment, ColorAdjustment, DetailsAdjustment, pickCropGeometry } from '../utils/adjustments';
 
 export type SwitcherPlacement = 'bottom' | 'right' | 'left' | 'top';
 
@@ -523,7 +523,7 @@ export interface UIState {
   renderedPanel: Panel | null;
   panelRequest: number;
   slideDirection: number;
-  variationParameter: BasicAdjustment;
+  variationParameter: BasicAdjustment | ColorAdjustment | DetailsAdjustment;
   collapsibleSectionsState: CollapsibleSectionsState;
   isColorGradingExpanded: boolean;
   isColorMixerExpanded: boolean;
