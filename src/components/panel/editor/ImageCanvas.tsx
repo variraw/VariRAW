@@ -50,6 +50,7 @@ import {
   unmapUpdate,
   withKeyColor,
 } from '../../../utils/video/maskTracking';
+import { useProcessStore } from '../../../store/useProcessStore';
 import { useEditorStore, WgpuPhase } from '../../../store/useEditorStore';
 import { SAMPLE_SCREEN_SIZE, sampleRadius, useHslMixerPicker } from '../../../hooks/useHslMixerPicker';
 import { isPanelVisible, usableActivePanel, useUIStore } from '../../../store/useUIStore';
@@ -135,7 +136,6 @@ interface ImageCanvasProps {
   onGenerateAiMask(id: string | null, start: Coord, end: Coord): void;
   onLiveMaskPreview?: (previewMaskDef: any) => void;
   onStampSource?(subMaskId: string): Promise<void> | void;
-  onQuickErase(subMaskId: string | null, startPoint: Coord, endpoint: Coord): void;
   onSelectAiSubMask(id: string | null): void;
   onSelectMask(id: string | null): void;
   onSelectAiPatchContainer?: (id: string | null) => void;
@@ -291,8 +291,9 @@ const interpolateLine = (start: Coord, end: Coord): Array<Coord> => {
   }));
 };
 
-const PatchMarkerIcon = ({ type, isLoading }: { type: Mask; isLoading: boolean }) => {
-  if (useDelayedLoading(isLoading)) return <Loader2 size={16} className="animate-spin" />;
+const PatchMarkerIcon = ({ type, containerId }: { type: Mask; containerId: string }) => {
+  if (useDelayedLoading(useProcessStore((s) => s.isAiTaskRunning(containerId))))
+    return <Loader2 size={16} className="animate-spin" />;
   if (type === Mask.Clone) return <Stamp size={16} />;
   if (type === Mask.Heal) return <Bandage size={16} />;
   if (type === Mask.Liquify) return <Spline size={16} />;
@@ -1503,7 +1504,6 @@ const ImageCanvas = memo(
     onGenerateAiMask,
     onLiveMaskPreview,
     onStampSource,
-    onQuickErase,
     onSelectAiSubMask,
     onSelectMask,
     onSelectAiPatchContainer,
@@ -1704,7 +1704,6 @@ const ImageCanvas = memo(
         const container: AiPatch = {
           id: uuidv4(),
           invert: false,
-          isLoading: false,
           name: t(template.type === Mask.Heal ? 'editor.ai.patches.heal' : 'editor.ai.patches.clone', { count }),
           patchData: null,
           prompt: '',
@@ -1865,7 +1864,9 @@ const ImageCanvas = memo(
       return null;
     }, [adjustments.masks, shownPatches, activeMaskContainerId, activeAiPatchContainerId, isMasking, isAiEditing]);
 
-    const isActivePatchLoading = useDelayedLoading(!!(activeContainer as AiPatch | undefined)?.isLoading);
+    const isActivePatchLoading = useDelayedLoading(
+      useProcessStore((s) => !!activeContainer && s.isAiTaskRunning(activeContainer.id)),
+    );
 
     const activeSubMask = useMemo(() => {
       if (!activeContainer) {
@@ -2163,7 +2164,6 @@ const ImageCanvas = memo(
               cx,
               cy,
               isAi,
-              isLoading: !!container.isLoading,
             });
           });
         });
@@ -3420,11 +3420,7 @@ const ImageCanvas = memo(
           });
         }
 
-        if (activeSubMask?.type === Mask.QuickEraser && onQuickErase) {
-          onQuickErase(activeId, startPoint, endPoint);
-        } else if (activeSubMask?.type === Mask.AiSubject && onGenerateAiMask) {
-          onGenerateAiMask(activeId, startPoint, endPoint);
-        }
+        onGenerateAiMask(activeId, startPoint, endPoint);
         return;
       }
 
@@ -3519,7 +3515,6 @@ const ImageCanvas = memo(
       strokeTransformParams,
       isMasking,
       onGenerateAiMask,
-      onQuickErase,
       updateSubMask,
       effectiveImageDimensions,
       localInitialDrawParams,
@@ -4158,7 +4153,7 @@ const ImageCanvas = memo(
                           }}
                         >
                           <div className="p-1.5 rounded-full shadow-md transition-transform hover:scale-110 bg-surface/70 text-text-primary shadow-black/20">
-                            <PatchMarkerIcon type={m.type} isLoading={m.isLoading} />
+                            <PatchMarkerIcon type={m.type} containerId={m.containerId} />
                           </div>
                         </div>
                       );
