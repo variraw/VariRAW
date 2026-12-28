@@ -16,6 +16,7 @@ import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { CompareMode, GroupingMode } from '../../../types/settings';
 import { SelectedImage } from '../../../types/editor';
+import { Panel } from '../../../types/ui';
 import { ToolbarMenu, ToolbarMenuItem, ToolbarMenuSection, useMenuDismiss } from './ToolbarMenu';
 import HistoryList from './HistoryList';
 import { IconCalendar, IconClock, exifItems, videoFactItems } from './ExifIcons';
@@ -25,6 +26,7 @@ import { JobsMenu } from '../library/JobsMenu';
 import { TextColors, TextVariants, TextWeights } from '../../../types/typography';
 import { useLibraryStore } from '../../../store/useLibraryStore';
 import { useSettingsStore } from '../../../store/useSettingsStore';
+import { usableActivePanel, useUIStore } from '../../../store/useUIStore';
 import { useCompareAvailable, useHistoryList, useVideoKind, useViewerHeader } from '../../../store/videoIntegration';
 import { useDisplayStatus } from '../../../hooks/useDisplayStatus';
 import { useShortcut, useShortcuts } from '../../../hooks/useShortcuts';
@@ -41,6 +43,7 @@ const COMPARE_MODES = [
 interface CompareButtonProps {
   compareMode: CompareMode;
   isComparing: boolean;
+  isDisabled: boolean;
   onKeyDown(e: React.KeyboardEvent<HTMLButtonElement>): void;
   onSelectMode(mode: CompareMode): void;
   onToggle(): void;
@@ -76,7 +79,14 @@ function HdrButton({ onKeyDown }: { onKeyDown(e: React.KeyboardEvent<HTMLButtonE
   );
 }
 
-function CompareButton({ compareMode, isComparing, onKeyDown, onSelectMode, onToggle }: CompareButtonProps) {
+function CompareButton({
+  compareMode,
+  isComparing,
+  isDisabled,
+  onKeyDown,
+  onSelectMode,
+  onToggle,
+}: CompareButtonProps) {
   const { t } = useTranslation();
   const shortcut = useShortcut('show_original');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -90,16 +100,17 @@ function CompareButton({ compareMode, isComparing, onKeyDown, onSelectMode, onTo
     <div className="relative" ref={containerRef}>
       <button
         className={clsx(
-          'p-2 rounded-full transition-colors',
+          'p-2 rounded-full transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           isComparing
             ? 'bg-accent text-button-text hover:bg-accent/90 hover:text-button-text'
             : 'bg-surface hover:bg-card-active text-text-primary',
         )}
+        disabled={isDisabled}
         onClick={onToggle}
         onKeyDown={onKeyDown}
         onContextMenu={(e) => {
           e.preventDefault();
-          setIsMenuOpen((prev) => !prev);
+          if (!isDisabled) setIsMenuOpen((prev) => !prev);
         }}
         data-tooltip={t('editor.toolbar.tooltips.compare')}
         {...shortcut}
@@ -171,6 +182,7 @@ const EditorToolbar = memo(
     const { t } = useTranslation();
     const shortcut = useShortcuts();
     const canCompare = useCompareAvailable();
+    const isVariations = useUIStore((state) => usableActivePanel(state) === Panel.Variations);
     const inVideo = useVideoKind() !== 'none';
     const isAnyLoading = isLoading;
     const [isLoaderVisible, setIsLoaderVisible] = useState(false);
@@ -584,7 +596,8 @@ const EditorToolbar = memo(
           {canCompare && (
             <CompareButton
               compareMode={compareMode}
-              isComparing={isComparing}
+              isComparing={isComparing && !isVariations}
+              isDisabled={isVariations}
               onKeyDown={handleButtonKeyDown}
               onSelectMode={onSelectCompareMode}
               onToggle={onToggleCompare}

@@ -382,7 +382,8 @@ export const useKeyboardShortcuts = ({
         },
       },
       show_original: {
-        shouldFire: (s: any) => s.ui.activeView === 'editor' && !!s.editor.selectedImage,
+        shouldFire: (s: any) =>
+          s.ui.activeView === 'editor' && !!s.editor.selectedImage && usableActivePanel(s.ui) !== Panel.Variations,
         execute: (e: any) => {
           e.preventDefault();
           toggleCompare();

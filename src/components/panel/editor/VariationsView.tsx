@@ -4,11 +4,13 @@ import { ImageOff, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useShallow } from 'zustand/react/shallow';
 import Button from '../../ui/Button';
+import Text from '../../ui/Text';
 import { isPreviewInterrupted, renderPreviewUrl, type ImageRegion } from '../../ui/PreviewThumbnail';
 import { debouncedSetHistory, useEditorActions } from '../../../hooks/useEditorActions';
 import { croppedImageSize, useEditorStore } from '../../../store/useEditorStore';
 import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useUIStore, type VariationSelection } from '../../../store/useUIStore';
+import { TextVariants } from '../../../types/typography';
 import { Panel } from '../../../types/ui';
 import {
   Adjustments,
@@ -313,6 +315,7 @@ interface VariationsGridProps {
 
 function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: VariationsGridProps) {
   const { t, i18n } = useTranslation();
+  const isFullScreen = useUIStore((state) => state.isFullScreen);
   const { setAdjustments } = useEditorActions();
   const current = useEditorStore((state) =>
     variationValue(state.adjustments, parameter, state.selectedImage?.asShotWhiteBalance),
@@ -478,7 +481,15 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
           );
         })}
       </div>
-      <div className="flex gap-2 shrink-0">
+      <div className="relative flex gap-2 shrink-0">
+        {isFullScreen && (
+          <Text
+            variant={TextVariants.heading}
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+            {t(parameter.label)}
+          </Text>
+        )}
         <Button
           className={`bg-surface text-text-primary ${BUTTON_CLASS}`}
           onClick={() => onViewChange(() => FIT_VIEW)}
