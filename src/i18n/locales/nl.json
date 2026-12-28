@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "Terug",
+      "columns": "Kolommen",
       "fit": "Passend maken",
       "next": "Volgende",
+      "rows": "Rijen",
       "stepSize": "Stapgrootte",
       "title": "Variaties"
     },

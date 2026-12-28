@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "Quay lại",
+      "columns": "Cột",
       "fit": "Vừa khung",
       "next": "Tiếp theo",
+      "rows": "Hàng",
       "stepSize": "Kích thước bước",
       "title": "Biến thể"
     },

@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "뒤로",
+      "columns": "열",
       "fit": "맞춤",
       "next": "다음",
+      "rows": "행",
       "stepSize": "단계 크기",
       "title": "베리에이션"
     },

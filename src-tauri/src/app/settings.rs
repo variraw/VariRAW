@@ -829,6 +829,10 @@ pub struct AppSettings {
     pub variation_skipped: Vec<String>,
     #[serde(default)]
     pub variation_steps: HashMap<String, u32>,
+    #[serde(default)]
+    pub variation_columns: Option<u32>,
+    #[serde(default)]
+    pub variation_rows: Option<u32>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub target_album_id: Option<String>,
     #[serde(default)]
@@ -1097,6 +1101,8 @@ impl Default for AppSettings {
             folder_dates: HashMap::new(),
             variation_skipped: Vec::new(),
             variation_steps: HashMap::new(),
+            variation_columns: None,
+            variation_rows: None,
             target_album_id: None,
             raw_preprocessing_color_nr: Some(0.5),
             capture_sharpening: Some(100.0),

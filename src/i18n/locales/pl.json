@@ -1160,8 +1160,10 @@
     },
     "variations": {
       "back": "Wstecz",
+      "columns": "Kolumny",
       "fit": "Dopasuj",
       "next": "Dalej",
+      "rows": "Wiersze",
       "stepSize": "Wielkość kroku",
       "title": "Wariacje"
     },

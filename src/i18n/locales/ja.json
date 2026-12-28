@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "戻る",
+      "columns": "列",
       "fit": "全体表示",
       "next": "次へ",
+      "rows": "行",
       "stepSize": "ステップ幅",
       "title": "バリエーション"
     },

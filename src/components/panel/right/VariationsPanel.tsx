@@ -4,17 +4,20 @@ import debounce from 'lodash.debounce';
 import { RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import PanelHeader from '../../ui/PanelHeader';
-import Slider from '../../ui/Slider';
+import Slider, { type SliderChangeEvent } from '../../ui/Slider';
 import Switch from '../../ui/Switch';
 import Text from '../../ui/Text';
 import { PanelNotice } from '../../video/LookPanelFrame';
 import {
   COLOR_ONLY_VARIATIONS,
+  DEFAULT_GRID_SIZE,
   VARIATION_PARAMETERS,
   VARIATION_SECTIONS,
   adjacentVariation,
   defaultVariationStep,
   selectedVariation,
+  useVariationColumns,
+  useVariationRows,
   useVariationState,
   useVariationStep,
   variationValue,
@@ -25,6 +28,7 @@ import { debouncedSetHistory, useEditorActions } from '../../../hooks/useEditorA
 import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useEditorStore } from '../../../store/useEditorStore';
 import { useUIStore } from '../../../store/useUIStore';
+import { AppSettings } from '../../../types/settings';
 import { Adjustments } from '../../../utils/adjustments';
 import { TextColors, TextVariants, TextWeights } from '../../../types/typography';
 
@@ -111,55 +115,85 @@ function VariationRow({ activeId, parameter, skipped }: VariationRowProps) {
   );
 }
 
-function StepSlider({ parameter }: { parameter: VariationParameter }) {
-  const { t } = useTranslation();
-  const [step, setStep] = useState(useVariationStep(parameter));
+interface SettingSliderProps {
+  defaultValue: number;
+  label: string;
+  max: number;
+  min: number;
+  onSave(value: number): Partial<AppSettings>;
+  step: number;
+  suffix?: string;
+  value: number;
+}
+
+function SettingSlider({ min, onSave, step, value: savedValue, ...props }: SettingSliderProps) {
+  const [value, setValue] = useState(savedValue);
   const save = useMemo(
     () =>
-      debounce((value: number) => {
+      debounce((changes: Partial<AppSettings>) => {
         const { appSettings, handleSettingsChange } = useSettingsStore.getState();
-        if (!appSettings) return;
-        void handleSettingsChange({
-          ...appSettings,
-          variationSteps: { ...appSettings.variationSteps, [parameter.id]: value },
-        });
+        if (appSettings) void handleSettingsChange({ ...appSettings, ...changes });
       }, SAVE_DELAY_MS),
-    [parameter],
+    [],
   );
 
   useEffect(() => () => save.flush(), [save]);
 
-  const handleChange = (value: number) => {
-    setStep(value);
-    save(value);
+  const handleChange = (event: SliderChangeEvent) => {
+    const next = min + Math.round((Number(event.target.value) - min) / step) * step;
+    setValue(next);
+    save(onSave(next));
   };
 
-  return (
-    <Slider
-      defaultValue={defaultVariationStep(parameter)}
-      fillOrigin="min"
-      label={t('editor.variations.stepSize')}
-      max={50}
-      min={1}
-      onChange={(event) => handleChange(Math.round(Number(event.target.value)))}
-      step={1}
-      suffix="%"
-      value={step}
-    />
-  );
+  return <Slider {...props} fillOrigin="min" min={min} onChange={handleChange} step={step} value={value} />;
 }
 
 export default function VariationsPanel() {
   const { t } = useTranslation();
   const hasImage = useEditorStore((state) => !!state.selectedImage);
   const { active, skipped } = useVariationState();
+  const step = useVariationStep(active);
+  const columns = useVariationColumns();
+  const rows = useVariationRows();
 
   return (
     <div className="flex flex-col h-full select-none overflow-hidden">
       <PanelHeader title={t('editor.variations.title')} />
       {hasImage ? (
         <div className="grow overflow-y-auto p-3 custom-scrollbar flex flex-col gap-4">
-          <StepSlider key={active.id} parameter={active} />
+          <div className="flex flex-col gap-1">
+            <SettingSlider
+              key={active.id}
+              defaultValue={defaultVariationStep(active)}
+              label={t('editor.variations.stepSize')}
+              max={50}
+              min={1}
+              onSave={(value) => ({
+                variationSteps: { ...useSettingsStore.getState().appSettings?.variationSteps, [active.id]: value },
+              })}
+              step={1}
+              suffix="%"
+              value={step}
+            />
+            <SettingSlider
+              defaultValue={DEFAULT_GRID_SIZE}
+              label={t('editor.variations.columns')}
+              max={9}
+              min={1}
+              onSave={(value) => ({ variationColumns: value })}
+              step={2}
+              value={columns}
+            />
+            <SettingSlider
+              defaultValue={DEFAULT_GRID_SIZE}
+              label={t('editor.variations.rows')}
+              max={9}
+              min={1}
+              onSave={(value) => ({ variationRows: value })}
+              step={2}
+              value={rows}
+            />
+          </div>
           {VARIATION_SECTIONS.map((section) => (
             <div key={section.id} className="flex flex-col gap-1.5">
               <Text

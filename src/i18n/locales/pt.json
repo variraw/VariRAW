@@ -1112,8 +1112,10 @@
     },
     "variations": {
       "back": "Voltar",
+      "columns": "Colunas",
       "fit": "Ajustar",
       "next": "Avançar",
+      "rows": "Linhas",
       "stepSize": "Tamanho do passo",
       "title": "Variações"
     },

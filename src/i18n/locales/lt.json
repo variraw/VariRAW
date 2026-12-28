@@ -1160,8 +1160,10 @@
     },
     "variations": {
       "back": "Atgal",
+      "columns": "Stulpeliai",
       "fit": "Talpinti",
       "next": "Toliau",
+      "rows": "Eilutės",
       "stepSize": "Žingsnio dydis",
       "title": "Variacijos"
     },

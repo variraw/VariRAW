@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "返回",
+      "columns": "欄",
       "fit": "符合",
       "next": "下一步",
+      "rows": "列",
       "stepSize": "步長",
       "title": "變體"
     },

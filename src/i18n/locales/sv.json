@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "Tillbaka",
+      "columns": "Kolumner",
       "fit": "Anpassa",
       "next": "Nästa",
+      "rows": "Rader",
       "stepSize": "Stegstorlek",
       "title": "Variationer"
     },

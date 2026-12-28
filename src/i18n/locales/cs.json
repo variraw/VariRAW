@@ -1160,8 +1160,10 @@
     },
     "variations": {
       "back": "Zpět",
+      "columns": "Sloupce",
       "fit": "Přizpůsobit",
       "next": "Další",
+      "rows": "Řádky",
       "stepSize": "Velikost kroku",
       "title": "Variace"
     },

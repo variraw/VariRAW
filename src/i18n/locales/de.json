@@ -1064,8 +1064,10 @@
     },
     "variations": {
       "back": "Zurück",
+      "columns": "Spalten",
       "fit": "Einpassen",
       "next": "Weiter",
+      "rows": "Zeilen",
       "stepSize": "Schrittweite",
       "title": "Variationen"
     },

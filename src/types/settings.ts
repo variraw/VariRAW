@@ -185,6 +185,8 @@ export interface AppSettings {
   folderDates?: Record<string, string>;
   variationSkipped?: string[];
   variationSteps?: Record<string, number>;
+  variationColumns?: number;
+  variationRows?: number;
   targetAlbumId?: string | null;
   exifOverlay?: ExifOverlay;
   language?: string;

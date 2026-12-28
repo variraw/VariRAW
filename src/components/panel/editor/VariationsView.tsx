@@ -80,20 +80,16 @@ export type VariationParameter = (typeof VARIATION_PARAMETERS)[number];
 
 export const COLOR_ONLY_VARIATIONS: string[] = [ColorAdjustment.Vibrance, ColorAdjustment.Saturation];
 const BUTTON_CLASS = 'h-8 py-0! px-3! text-sm! font-medium!';
-const GRID_SIZE = 3;
+export const DEFAULT_GRID_SIZE = 3;
 const GRID_GAP_PX = 8;
 const MAX_ZOOM_PERCENT = 2;
 const RENDER_DELAY_MS = 150;
 const FULL_REGION: ImageRegion = [0, 0, 1, 1];
-const TILE_OFFSETS = Array.from(
-  { length: GRID_SIZE * GRID_SIZE },
-  (_, index) => index - (GRID_SIZE * GRID_SIZE - 1) / 2,
-);
 
 const roundValue = (value: number) => Math.round(value * 100) / 100;
 
 const tileValue = (center: number, offset: number, step: number, max: number) => {
-  const value = roundValue(center + offset * step);
+  const value = roundValue(roundValue(center) + offset * step);
   if (offset === 0 || Math.abs(value) <= max) return value;
   return roundValue(Math.abs(value) - step) < max ? Math.sign(value) * max : null;
 };
@@ -107,6 +103,12 @@ export const defaultVariationStep = ({ id }: VariationParameter) => (isWhiteBala
 
 export const useVariationStep = (parameter: VariationParameter) =>
   useSettingsStore((state) => state.appSettings?.variationSteps?.[parameter.id]) ?? defaultVariationStep(parameter);
+
+export const useVariationColumns = () =>
+  useSettingsStore((state) => state.appSettings?.variationColumns) ?? DEFAULT_GRID_SIZE;
+
+export const useVariationRows = () =>
+  useSettingsStore((state) => state.appSettings?.variationRows) ?? DEFAULT_GRID_SIZE;
 
 export const adjacentVariation = (parameter: VariationParameter, direction: 1 | -1, skipped: string[]) => {
   const index = VARIATION_PARAMETERS.indexOf(parameter);
@@ -162,10 +164,11 @@ interface RenderTarget {
   size: number;
 }
 
-const fullTarget = (): RenderTarget => ({
-  region: FULL_REGION,
-  size: Math.round((window.screen.width * getDevicePixelRatio()) / GRID_SIZE),
-});
+const fullSize = (image: Size, columns: number, rows: number) => {
+  const cell = { width: window.screen.width / columns, height: window.screen.height / rows };
+  const { width, height } = viewRect(FIT_VIEW, cell, image);
+  return Math.ceil(Math.max(width, height) * getDevicePixelRatio());
+};
 
 const visibleSpan = (offset: number, span: number, extent: number, pixels: number): [number, number] => {
   const start = Math.floor(Math.max(0, -offset / span) * pixels) / pixels;
@@ -238,6 +241,7 @@ const useVariationImage = (parameter: VariationParameter, value: number, target:
 };
 
 interface VariationTileProps {
+  baseTarget: RenderTarget | null;
   isSelected: boolean;
   label: string;
   onSelect(): void;
@@ -247,9 +251,17 @@ interface VariationTileProps {
   value: number;
 }
 
-function VariationTile({ isSelected, label, onSelect, parameter, rect, target, value }: VariationTileProps) {
+function VariationTile({
+  baseTarget,
+  isSelected,
+  label,
+  onSelect,
+  parameter,
+  rect,
+  target,
+  value,
+}: VariationTileProps) {
   const adjustments = useEditorStore((state) => state.adjustments);
-  const [baseTarget] = useState(fullTarget);
   const base = useVariationImage(parameter, value, baseTarget);
   const detail = useVariationImage(parameter, value, base?.adjustments === adjustments ? target : null);
 
@@ -310,6 +322,9 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
   const selection = useUIStore((state) => state.variationSelection);
   const previous = adjacentVariation(parameter, -1, skipped);
   const step = useVariationStep(parameter);
+  const columns = useVariationColumns();
+  const rows = useVariationRows();
+  const tileCount = columns * rows;
 
   const image = useEditorStore(
     useShallow((state) =>
@@ -324,6 +339,8 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
   const [cell, setCell] = useState<Size | null>(null);
   const [target, setTarget] = useState<RenderTarget | null>(null);
 
+  const baseSize = image && fullSize(image, columns, rows);
+  const baseTarget = useMemo(() => (baseSize ? { region: FULL_REGION, size: baseSize } : null), [baseSize]);
   const view = useMemo(
     () => (cell && image ? clampView(storedView, cell, image, MAX_ZOOM_PERCENT) : storedView),
     [cell, image, storedView],
@@ -338,12 +355,14 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
     if (!grid) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      const gaps = (GRID_SIZE - 1) * GRID_GAP_PX;
-      setCell({ width: (width - gaps) / GRID_SIZE, height: (height - gaps) / GRID_SIZE });
+      setCell({
+        width: (width - (columns - 1) * GRID_GAP_PX) / columns,
+        height: (height - (rows - 1) * GRID_GAP_PX) / rows,
+      });
     });
     observer.observe(grid);
     return () => observer.disconnect();
-  }, []);
+  }, [columns, rows]);
 
   useEffect(() => {
     if (!cell || !image) return;
@@ -435,17 +454,19 @@ function VariationsGrid({ onViewChange, parameter, skipped, view: storedView }: 
         onPointerUp={handlePointerEnd}
         style={{
           gap: GRID_GAP_PX,
-          gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
+          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+          gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
         }}
       >
-        {TILE_OFFSETS.map((offset) => {
+        {Array.from({ length: tileCount }, (_, index) => {
+          const offset = index - (tileCount - 1) / 2;
           const value = tileValue(center, offset, (step / 100) * percentBase, max);
           return value === null ? (
             <div key={`empty${offset}`} />
           ) : (
             <VariationTile
               key={value}
+              baseTarget={baseTarget}
               isSelected={offset === 0}
               label={percent.format(value / percentBase)}
               onSelect={() => useUIStore.getState().setUI({ variationSelection: { from: current, value } })}
