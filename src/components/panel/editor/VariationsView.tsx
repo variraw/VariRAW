@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import clsx from 'clsx';
 import { ImageOff, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useShallow } from 'zustand/react/shallow';
 import Button from '../../ui/Button';
-import { isPreviewInterrupted, renderPreviewUrl } from '../../ui/PreviewThumbnail';
+import { isPreviewInterrupted, renderPreviewUrl, type ImageRegion } from '../../ui/PreviewThumbnail';
 import { debouncedSetHistory, useEditorActions } from '../../../hooks/useEditorActions';
-import { useEditorStore } from '../../../store/useEditorStore';
+import { croppedImageSize, useEditorStore } from '../../../store/useEditorStore';
+import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useUIStore } from '../../../store/useUIStore';
 import { Panel } from '../../../types/ui';
 import {
@@ -15,7 +17,21 @@ import {
   DetailsAdjustment,
   getActiveTools,
 } from '../../../utils/adjustments';
+import {
+  FIT_VIEW,
+  clampView,
+  interpretWheel,
+  maxZoom,
+  movedBeyondClick,
+  panBy,
+  viewRect,
+  zoomAt,
+  type Point,
+  type Size,
+  type ViewerView,
+} from '../../../utils/canvasControls';
 import { getDevicePixelRatio } from '../../../utils/displayScale';
+import { isSameValue } from '../../../utils/editHistory';
 import {
   getRelativeWhiteBalance,
   resolveWhiteBalance,
@@ -64,6 +80,10 @@ type VariationParameter = (typeof VARIATION_PARAMETERS)[number];
 
 const BUTTON_CLASS = 'h-8 py-0! px-3! text-sm! font-medium!';
 const GRID_SIZE = 3;
+const GRID_GAP_PX = 8;
+const MAX_ZOOM_PERCENT = 2;
+const RENDER_DELAY_MS = 150;
+const FULL_REGION: ImageRegion = [0, 0, 1, 1];
 const STEP = 0.2;
 const TILE_OFFSETS = Array.from(
   { length: GRID_SIZE * GRID_SIZE },
@@ -110,48 +130,101 @@ const withVariation = (
   return { ...next, [id]: value };
 };
 
-interface VariationTileProps {
-  isSelected: boolean;
-  label: string;
-  onSelect(): void;
-  parameter: VariationParameter;
-  value: number;
+interface RenderTarget {
+  region: ImageRegion;
+  size: number;
 }
 
-function VariationTile({ isSelected, label, onSelect, parameter, value }: VariationTileProps) {
+const fullTarget = (): RenderTarget => ({
+  region: FULL_REGION,
+  size: Math.round((window.screen.width * getDevicePixelRatio()) / GRID_SIZE),
+});
+
+const visibleSpan = (offset: number, span: number, extent: number, pixels: number): [number, number] => {
+  const start = Math.floor(Math.max(0, -offset / span) * pixels) / pixels;
+  const end = Math.min(1, Math.ceil(Math.min(1, (extent - offset) / span) * pixels) / pixels);
+  return [start, end - start];
+};
+
+const renderTarget = (view: ViewerView, cell: Size, image: Size): RenderTarget | null => {
+  if (view.zoom <= 1) return null;
+  const rect = viewRect(view, cell, image);
+  const scale = Math.min(1, (rect.width * getDevicePixelRatio()) / image.width);
+  const [x, width] = visibleSpan(rect.x, rect.width, cell.width, Math.round(image.width * scale));
+  const [y, height] = visibleSpan(rect.y, rect.height, cell.height, Math.round(image.height * scale));
+  return { region: [x, y, width, height], size: Math.round(Math.max(image.width, image.height) * scale) };
+};
+
+interface VariationImage {
+  adjustments: Adjustments;
+  region: ImageRegion;
+  url: string;
+}
+
+const useVariationImage = (parameter: VariationParameter, value: number, target: RenderTarget | null) => {
   const adjustments = useEditorStore((state) => state.adjustments);
   const isReady = useEditorStore((state) => !!state.selectedImage?.isReady);
   const asShotWhiteBalance = useEditorStore((state) => state.selectedImage?.asShotWhiteBalance);
   const originalSize = useEditorStore((state) => state.originalSize);
-  const [url, setUrl] = useState<string | null>();
+  const [image, setImage] = useState<VariationImage | null>();
 
   useEffect(() => {
+    if (!target) {
+      setImage(undefined);
+      return;
+    }
     if (!isReady) return;
     let isCurrent = true;
     renderQueue = renderQueue.then(async () => {
       if (!isCurrent) return;
       try {
-        const size = Math.round((window.screen.width * getDevicePixelRatio()) / GRID_SIZE);
-        const rendered = await renderPreviewUrl(withVariation(adjustments, parameter, asShotWhiteBalance, value), size);
-        if (isCurrent) setUrl(rendered);
-        else URL.revokeObjectURL(rendered);
+        const { region, size } = target;
+        const url = await renderPreviewUrl(
+          withVariation(adjustments, parameter, asShotWhiteBalance, value),
+          size,
+          region,
+        );
+        const decoder = new Image();
+        decoder.src = url;
+        await decoder.decode();
+        if (isCurrent) setImage({ adjustments, region, url });
+        else URL.revokeObjectURL(url);
       } catch (err) {
         if (!isCurrent || isPreviewInterrupted(err)) return;
         console.error('Failed to render variation:', err);
-        setUrl(null);
+        setImage(null);
       }
     });
     return () => {
       isCurrent = false;
     };
-  }, [adjustments, asShotWhiteBalance, isReady, originalSize, parameter, value]);
+  }, [adjustments, asShotWhiteBalance, isReady, originalSize, parameter, target, value]);
 
   useEffect(
     () => () => {
-      if (url) URL.revokeObjectURL(url);
+      if (image) URL.revokeObjectURL(image.url);
     },
-    [url],
+    [image],
   );
+
+  return image;
+};
+
+interface VariationTileProps {
+  isSelected: boolean;
+  label: string;
+  onSelect(): void;
+  parameter: VariationParameter;
+  rect: (Point & Size) | null;
+  target: RenderTarget | null;
+  value: number;
+}
+
+function VariationTile({ isSelected, label, onSelect, parameter, rect, target, value }: VariationTileProps) {
+  const adjustments = useEditorStore((state) => state.adjustments);
+  const [baseTarget] = useState(fullTarget);
+  const base = useVariationImage(parameter, value, baseTarget);
+  const detail = useVariationImage(parameter, value, base?.adjustments === adjustments ? target : null);
 
   return (
     <button
@@ -161,9 +234,26 @@ function VariationTile({ isSelected, label, onSelect, parameter, value }: Variat
       )}
       onClick={onSelect}
     >
-      {url ? (
-        <img src={url} alt={label} className="absolute inset-0 w-full h-full object-contain" draggable={false} />
-      ) : url === null ? (
+      {base && rect ? (
+        [base, detail].map(
+          (image) =>
+            image && (
+              <img
+                key={image === base ? 'base' : image.url}
+                src={image.url}
+                alt={label}
+                className="absolute max-w-none"
+                draggable={false}
+                style={{
+                  left: rect.x + image.region[0] * rect.width,
+                  top: rect.y + image.region[1] * rect.height,
+                  width: image.region[2] * rect.width,
+                  height: image.region[3] * rect.height,
+                }}
+              />
+            ),
+        )
+      ) : base === null ? (
         <ImageOff size={20} className="text-text-secondary" />
       ) : (
         <Loader2 size={20} className="animate-spin text-text-secondary" />
@@ -175,7 +265,13 @@ function VariationTile({ isSelected, label, onSelect, parameter, value }: Variat
   );
 }
 
-function VariationsGrid({ parameter }: { parameter: VariationParameter }) {
+interface VariationsGridProps {
+  onViewChange(update: (view: ViewerView) => ViewerView): void;
+  parameter: VariationParameter;
+  view: ViewerView;
+}
+
+function VariationsGrid({ onViewChange, parameter, view: storedView }: VariationsGridProps) {
   const { t, i18n } = useTranslation();
   const { setAdjustments } = useEditorActions();
   const current = useEditorStore((state) =>
@@ -184,6 +280,92 @@ function VariationsGrid({ parameter }: { parameter: VariationParameter }) {
   const isReady = useEditorStore((state) => !!state.selectedImage?.isReady);
   const asShotWhiteBalance = useEditorStore((state) => state.selectedImage?.asShotWhiteBalance);
   const [selection, setSelection] = useState<{ from: number; value: number } | null>(null);
+
+  const image = useEditorStore(
+    useShallow((state) =>
+      croppedImageSize(state.selectedImage, state.adjustments.orientationSteps, state.adjustments.crop),
+    ),
+  );
+  const zoomSpeedMultiplier = useSettingsStore((state) => state.appSettings?.zoomSpeedMultiplier);
+  const canvasInputMode = useSettingsStore((state) => state.appSettings?.canvasInputMode);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const pressRef = useRef<Point | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [cell, setCell] = useState<Size | null>(null);
+  const [target, setTarget] = useState<RenderTarget | null>(null);
+
+  const view = useMemo(
+    () => (cell && image ? clampView(storedView, cell, image, MAX_ZOOM_PERCENT) : storedView),
+    [cell, image, storedView],
+  );
+  const rect = cell && image ? viewRect(view, cell, image) : null;
+  const actualPixelsZoom = cell && image ? maxZoom(cell, image) : 1;
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const gaps = (GRID_SIZE - 1) * GRID_GAP_PX;
+      setCell({ width: (width - gaps) / GRID_SIZE, height: (height - gaps) / GRID_SIZE });
+    });
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!cell || !image) return;
+    const delay = target ? RENDER_DELAY_MS : 0;
+    const timer = setTimeout(() => {
+      const next = renderTarget(view, cell, image);
+      setTarget((current) => (isSameValue(current, next) ? current : next));
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [cell, image, target, view]);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || !cell || !image) return;
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const tile = (event.target as HTMLElement).closest('button')?.getBoundingClientRect();
+      if (!tile) return;
+      const gesture = interpretWheel(event, zoomSpeedMultiplier, canvasInputMode);
+      const point = { x: event.clientX - tile.x, y: event.clientY - tile.y };
+      onViewChange((stored) => {
+        const current = clampView(stored, cell, image, MAX_ZOOM_PERCENT);
+        return gesture.kind === 'zoom'
+          ? zoomAt(current, current.zoom * gesture.factor, point, cell, image, MAX_ZOOM_PERCENT)
+          : panBy(current, -gesture.dx, -gesture.dy, cell, image, MAX_ZOOM_PERCENT);
+      });
+    };
+    grid.addEventListener('wheel', handleWheel, { passive: false });
+    return () => grid.removeEventListener('wheel', handleWheel);
+  }, [canvasInputMode, cell, image, onViewChange, zoomSpeedMultiplier]);
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button === 0) pressRef.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const press = pressRef.current;
+    if (!press || !(event.buttons & 1) || !cell || !image || view.zoom <= 1) return;
+    if (!isDragging) {
+      if (!movedBeyondClick(press, event.clientX, event.clientY)) return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setIsDragging(true);
+    }
+    const [dx, dy] = [event.clientX - press.x, event.clientY - press.y];
+    pressRef.current = { x: event.clientX, y: event.clientY };
+    onViewChange((stored) =>
+      panBy(clampView(stored, cell, image, MAX_ZOOM_PERCENT), dx, dy, cell, image, MAX_ZOOM_PERCENT),
+    );
+  };
+
+  const handlePointerEnd = () => {
+    pressRef.current = null;
+    setIsDragging(false);
+  };
 
   const isStopScale = parameter.id === BasicAdjustment.Exposure || parameter.id === BasicAdjustment.Brightness;
   const max = isStopScale ? 5 : 100;
@@ -210,8 +392,14 @@ function VariationsGrid({ parameter }: { parameter: VariationParameter }) {
   return (
     <div className="absolute inset-0 z-50 flex flex-col gap-2 p-2 bg-bg-secondary">
       <div
-        className="grow min-h-0 grid gap-2"
+        ref={gridRef}
+        className={clsx('grow min-h-0 grid touch-none', isDragging && 'cursor-grabbing')}
+        onPointerCancel={handlePointerEnd}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
         style={{
+          gap: GRID_GAP_PX,
           gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
         }}
@@ -227,12 +415,28 @@ function VariationsGrid({ parameter }: { parameter: VariationParameter }) {
               label={percent.format(value / percentBase)}
               onSelect={() => setSelection({ from: current, value })}
               parameter={parameter}
+              rect={rect}
+              target={target}
               value={value}
             />
           );
         })}
       </div>
-      <div className="flex justify-end gap-2 shrink-0">
+      <div className="flex gap-2 shrink-0">
+        <Button
+          className={`bg-surface text-text-primary ${BUTTON_CLASS}`}
+          onClick={() => onViewChange(() => FIT_VIEW)}
+          disabled={view.zoom <= 1}
+        >
+          {t('editor.variations.fit')}
+        </Button>
+        <Button
+          className={`mr-auto bg-surface text-text-primary ${BUTTON_CLASS}`}
+          onClick={() => onViewChange((current) => ({ ...current, zoom: actualPixelsZoom }))}
+          disabled={view.zoom === actualPixelsZoom}
+        >
+          {new Intl.NumberFormat(i18n.language, { style: 'percent' }).format(1)}
+        </Button>
         <Button
           className={`bg-surface text-text-primary ${BUTTON_CLASS}`}
           onClick={() => setSelection({ from: current, value: 0 })}
@@ -248,10 +452,16 @@ function VariationsGrid({ parameter }: { parameter: VariationParameter }) {
   );
 }
 
-export default function VariationsView() {
-  const path = useEditorStore((state) => state.selectedImage?.path);
+function PhotoVariations() {
   const parameterId = useUIStore((state) => state.variationParameter);
   const parameter = VARIATION_PARAMETERS.find(({ id }) => id === parameterId)!;
+  const [view, setView] = useState(FIT_VIEW);
 
-  return <VariationsGrid key={`${path}:${parameterId}`} parameter={parameter} />;
+  return <VariationsGrid key={parameterId} onViewChange={setView} parameter={parameter} view={view} />;
+}
+
+export default function VariationsView() {
+  const path = useEditorStore((state) => state.selectedImage?.path);
+
+  return <PhotoVariations key={path} />;
 }

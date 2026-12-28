@@ -5,18 +5,21 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { AppSettings } from '../types/settings';
 import { Invokes } from '../types/invokes';
 import { calculateTargetResolution } from '../utils/previewResolution';
-import { clickZoomTarget, interpretWheel, movedBeyondClick } from '../utils/canvasControls';
+import {
+  FIT_VIEW,
+  clampView,
+  clickZoomTarget,
+  interpretWheel,
+  maxZoom,
+  movedBeyondClick,
+  panBy,
+  viewRect,
+  zoomAt,
+  type Point,
+  type Size,
+  type ViewerView,
+} from '../utils/canvasControls';
 import { getDevicePixelRatio, setLocalUiScale } from '../utils/displayScale';
-
-interface Size {
-  width: number;
-  height: number;
-}
-
-interface Point {
-  x: number;
-  y: number;
-}
 
 interface ViewerImage extends Size {
   path: string;
@@ -28,13 +31,6 @@ interface ViewerInfo {
   image: ViewerImage | null;
 }
 
-interface ViewerView {
-  zoom: number;
-  center: [number, number];
-}
-
-const FIT_VIEW: ViewerView = { zoom: 1, center: [0.5, 0.5] };
-
 const toCssColor = ([r, g, b]: ViewerInfo['background']) =>
   `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`;
 
@@ -44,53 +40,6 @@ const toggleFullscreen = async () => {
 };
 
 const windowSize = (): Size => ({ width: window.innerWidth, height: window.innerHeight });
-
-const fitScale = (win: Size, image: Size) => Math.min(win.width / image.width, win.height / image.height);
-
-const viewRect = (view: ViewerView, win: Size, image: Size) => {
-  const scale = fitScale(win, image) * view.zoom;
-  const width = image.width * scale;
-  const height = image.height * scale;
-  return { x: win.width / 2 - view.center[0] * width, y: win.height / 2 - view.center[1] * height, width, height };
-};
-
-const maxZoom = (win: Size, image: Size) => Math.max(1, 1 / (fitScale(win, image) * getDevicePixelRatio()));
-
-const clampAxis = (center: number, span: number, extent: number) =>
-  span > extent ? Math.min(Math.max(center, extent / (2 * span)), 1 - extent / (2 * span)) : 0.5;
-
-const clampView = (view: ViewerView, win: Size, image: Size): ViewerView => {
-  const zoom = Math.min(Math.max(view.zoom, 1), maxZoom(win, image));
-  const rect = viewRect({ zoom, center: view.center }, win, image);
-  return {
-    zoom,
-    center: [clampAxis(view.center[0], rect.width, win.width), clampAxis(view.center[1], rect.height, win.height)],
-  };
-};
-
-const panBy = (view: ViewerView, dx: number, dy: number, win: Size, image: Size): ViewerView => {
-  const rect = viewRect(view, win, image);
-  return clampView(
-    { zoom: view.zoom, center: [view.center[0] - dx / rect.width, view.center[1] - dy / rect.height] },
-    win,
-    image,
-  );
-};
-
-const zoomAt = (view: ViewerView, zoom: number, point: Point, win: Size, image: Size): ViewerView => {
-  const current = viewRect(view, win, image);
-  const anchorX = (point.x - current.x) / current.width;
-  const anchorY = (point.y - current.y) / current.height;
-  const next = viewRect({ ...view, zoom: Math.min(Math.max(zoom, 1), maxZoom(win, image)) }, win, image);
-  return clampView(
-    {
-      zoom,
-      center: [anchorX + (win.width / 2 - point.x) / next.width, anchorY + (win.height / 2 - point.y) / next.height],
-    },
-    win,
-    image,
-  );
-};
 
 export default function ViewerWindow() {
   const [info, setInfo] = useState<ViewerInfo | null>(null);

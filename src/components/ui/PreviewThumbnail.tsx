@@ -9,11 +9,13 @@ interface ImageLayer {
   opacity: number;
 }
 
+export type ImageRegion = [x: number, y: number, width: number, height: number];
+
 export const isPreviewInterrupted = (error: unknown) =>
   String(error).includes('No original image loaded') || String(error).includes('cancelled');
 
-export const renderPreviewUrl = async (jsAdjustments: unknown, size = 400) => {
-  const imageData: Uint8Array = await invoke(Invokes.GeneratePresetPreview, { jsAdjustments, size });
+export const renderPreviewUrl = async (jsAdjustments: unknown, size = 400, roi?: ImageRegion) => {
+  const imageData: Uint8Array = await invoke(Invokes.GeneratePresetPreview, { jsAdjustments, size, roi });
   return URL.createObjectURL(new Blob([new Uint8Array(imageData)], { type: 'image/jpeg' }));
 };
 

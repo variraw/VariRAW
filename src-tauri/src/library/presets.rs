@@ -18,7 +18,7 @@ use crate::render::cache_utils::calculate_base_hash;
 use crate::render::geometry::Crop;
 use crate::render::gpu::context::get_or_init_gpu_context;
 use crate::render::gpu::output::process_and_get_dynamic_image;
-use crate::render::gpu::processor::RenderRequest;
+use crate::render::gpu::processor::{RenderRequest, Roi};
 use crate::render::image_processing::downscale_f32_image;
 use crate::render::options::resolve_render_options_from_handle;
 use crate::render::preview::prepare_preview_source;
@@ -59,11 +59,13 @@ pub struct CommunityPreset {
 pub async fn generate_preset_preview(
     js_adjustments: serde_json::Value,
     size: u32,
+    roi: Option<(f32, f32, f32, f32)>,
     app_handle: tauri::AppHandle,
 ) -> Result<Response, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let state = app_handle.state::<AppState>();
         let context = get_or_init_gpu_context(&state, &app_handle)?;
+        let image_generation = state.load_image_generation.load(Ordering::SeqCst);
 
         let loaded_image = state
             .original_image
@@ -107,7 +109,7 @@ pub async fn generate_preset_preview(
         );
         let source = source.retouched(scale_for_gpu, scaled_crop_offset, is_raw);
 
-        let mask_bitmaps = get_cached_or_generate_masks(
+        let masks = get_cached_or_generate_masks(
             &state,
             &loaded_image.path,
             &mask_definitions,
@@ -117,8 +119,7 @@ pub async fn generate_preset_preview(
             scaled_crop_offset,
             &js_adjustments,
             None,
-        )
-        .bitmaps;
+        );
 
         let render = resolve_render_options_from_handle(&app_handle, is_raw);
         let mut all_adjustments =
@@ -134,10 +135,19 @@ pub async fn generate_preset_preview(
             &source,
             RenderRequest {
                 adjustments: all_adjustments,
-                mask_bitmaps: &mask_bitmaps,
-                mask_cache_key: None,
+                mask_bitmaps: &masks.bitmaps,
+                mask_cache_key: roi.map(|_| masks.cache_key ^ image_generation as u64),
                 lut,
-                roi: None,
+                roi: roi.map(|(x, y, width, height)| {
+                    let x = ((x * img_w as f32).round() as u32).min(img_w - 1);
+                    let y = ((y * img_h as f32).round() as u32).min(img_h - 1);
+                    Roi {
+                        x,
+                        y,
+                        width: ((width * img_w as f32).round() as u32).clamp(1, img_w - x),
+                        height: ((height * img_h as f32).round() as u32).clamp(1, img_h - y),
+                    }
+                }),
                 hsl_probe: false,
                 motion_blur: crate::effects::motion_blur::MotionBlurs::new(
                     &source,

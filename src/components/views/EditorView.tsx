@@ -275,7 +275,7 @@ export default function EditorView({
       selectedImage={selectedImage ?? undefined}
       showFilmstrip={layoutMode !== 'compact'}
       layoutMode={layoutMode}
-      showZoomControls={!isAndroid && videoKind !== 'project'}
+      showZoomControls={!isAndroid && videoKind !== 'project' && activePanel !== Panel.Variations}
       thumbnailAspectRatio={thumbnailAspectRatio}
       totalImages={sortedImageList.length}
     />
