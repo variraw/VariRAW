@@ -1062,6 +1062,10 @@
       },
       "vc": "SK"
     },
+    "variations": {
+      "next": "İleri",
+      "title": "Varyasyonlar"
+    },
     "viewer": {
       "openFailed": "İkinci pencere açılamadı: {{error}}",
       "windowTitle": "RapidRAW Görüntüleyici"

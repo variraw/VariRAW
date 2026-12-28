@@ -1062,6 +1062,10 @@
       },
       "vc": "VC"
     },
+    "variations": {
+      "next": "下一步",
+      "title": "变体"
+    },
     "viewer": {
       "openFailed": "无法打开第二窗口：{{error}}",
       "windowTitle": "RapidRAW 查看器"

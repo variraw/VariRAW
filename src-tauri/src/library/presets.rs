@@ -58,6 +58,7 @@ pub struct CommunityPreset {
 #[tauri::command]
 pub async fn generate_preset_preview(
     js_adjustments: serde_json::Value,
+    size: u32,
     app_handle: tauri::AppHandle,
 ) -> Result<Response, String> {
     tauri::async_runtime::spawn_blocking(move || {
@@ -89,16 +90,8 @@ pub async fn generate_preset_preview(
 
         crate::masks::anchor::resolve_loaded(&mut js_adjustments, &loaded_image, None);
 
-        const PRESET_PREVIEW_DIM: u32 = 400;
-
-        let preview = prepare_preview_source(
-            &state,
-            &context,
-            &loaded_image,
-            &js_adjustments,
-            PRESET_PREVIEW_DIM,
-            None,
-        )?;
+        let preview =
+            prepare_preview_source(&state, &context, &loaded_image, &js_adjustments, size, None)?;
         let source = preview.render_source(&js_adjustments);
         let (scale_for_gpu, unscaled_crop_offset) = (preview.scale, preview.unscaled_crop_offset);
         let (img_w, img_h) = source.size();

@@ -1062,6 +1062,10 @@
       },
       "vc": "VK"
     },
+    "variations": {
+      "next": "Weiter",
+      "title": "Variationen"
+    },
     "viewer": {
       "openFailed": "Das zweite Fenster konnte nicht geöffnet werden: {{error}}",
       "windowTitle": "RapidRAW-Betrachter"

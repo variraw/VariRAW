@@ -1062,6 +1062,10 @@
       },
       "vc": "VK"
     },
+    "variations": {
+      "next": "Nästa",
+      "title": "Variationer"
+    },
     "viewer": {
       "openFailed": "Kunde inte öppna det andra fönstret: {{error}}",
       "windowTitle": "RapidRAW-bildvisare"

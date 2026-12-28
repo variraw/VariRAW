@@ -1062,6 +1062,10 @@
       },
       "vc": "仮想"
     },
+    "variations": {
+      "next": "次へ",
+      "title": "バリエーション"
+    },
     "viewer": {
       "openFailed": "セカンドウィンドウを開けませんでした: {{error}}",
       "windowTitle": "RapidRAW ビューアー"

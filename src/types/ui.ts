@@ -45,6 +45,7 @@ export enum Panel {
   Effects = 'effects',
   Captions = 'captions',
   Mixer = 'mixer',
+  Variations = 'variations',
 }
 
 export type PanelRegion = 'leftTop' | 'leftBottom' | 'rightTop' | 'rightBottom';

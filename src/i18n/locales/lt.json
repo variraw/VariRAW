@@ -1158,6 +1158,10 @@
       },
       "vc": "VK"
     },
+    "variations": {
+      "next": "Toliau",
+      "title": "Variacijos"
+    },
     "viewer": {
       "openFailed": "Nepavyko atidaryti antrojo lango: {{error}}",
       "windowTitle": "RapidRAW žiūryklė"

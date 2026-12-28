@@ -1110,6 +1110,10 @@
       },
       "vc": "CV"
     },
+    "variations": {
+      "next": "Siguiente",
+      "title": "Variaciones"
+    },
     "viewer": {
       "openFailed": "No se pudo abrir la segunda ventana: {{error}}",
       "windowTitle": "Visor de RapidRAW"

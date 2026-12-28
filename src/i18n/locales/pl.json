@@ -1158,6 +1158,10 @@
       },
       "vc": "VC"
     },
+    "variations": {
+      "next": "Dalej",
+      "title": "Wariacje"
+    },
     "viewer": {
       "openFailed": "Nie można otworzyć drugiego okna: {{error}}",
       "windowTitle": "Przeglądarka RapidRAW"

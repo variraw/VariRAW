@@ -1158,6 +1158,10 @@
       },
       "vc": "ВК"
     },
+    "variations": {
+      "next": "Далі",
+      "title": "Варіації"
+    },
     "viewer": {
       "openFailed": "Не вдалося відкрити друге вікно: {{error}}",
       "windowTitle": "Переглядач RapidRAW"

@@ -1062,6 +1062,10 @@
       },
       "vc": "VC"
     },
+    "variations": {
+      "next": "다음",
+      "title": "베리에이션"
+    },
     "viewer": {
       "openFailed": "보조 창을 열 수 없습니다: {{error}}",
       "windowTitle": "RapidRAW 뷰어"

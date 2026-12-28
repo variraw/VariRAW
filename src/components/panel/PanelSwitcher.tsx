@@ -20,6 +20,7 @@ import {
   SquareMousePointer,
   SlidersVertical,
   History,
+  Grid3x3,
   type LucideIcon,
 } from 'lucide-react';
 import { Orientation, Panel, PanelRegion } from '../../types/ui';
@@ -53,6 +54,7 @@ export const PANEL_ICONS: Record<Panel, LucideIcon> = {
   [Panel.Effects]: Blend,
   [Panel.Captions]: Captions,
   [Panel.Mixer]: SlidersVertical,
+  [Panel.Variations]: Grid3x3,
 };
 
 const PANEL_TITLES: Record<Panel, ParseKeys> = {
@@ -72,6 +74,7 @@ const PANEL_TITLES: Record<Panel, ParseKeys> = {
   [Panel.Effects]: 'video.effectsPanel.title',
   [Panel.Captions]: 'video.captions.title',
   [Panel.Mixer]: 'video.mixer.title',
+  [Panel.Variations]: 'editor.variations.title',
 };
 
 const PANEL_SHORTCUTS: Partial<Record<Panel, ShortcutAction>> = {

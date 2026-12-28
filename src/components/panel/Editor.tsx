@@ -41,6 +41,7 @@ import {
 import EditorToolbar from './editor/EditorToolbar';
 import ImageCanvas, { ImageRegion, MaskOverlayImage } from './editor/ImageCanvas';
 import SpeedEditOverlay from './editor/overlays/SpeedEditOverlay';
+import VariationsView from './editor/VariationsView';
 import WatermarkCanvasOverlay, { useWatermarkFitFrame } from './editor/overlays/WatermarkPlacer';
 import { Mask, SubMask } from '../../types/masks';
 import { CompareView } from '../../types/settings';
@@ -2929,6 +2930,7 @@ export default function Editor({
           containerRef={imageContainerRef}
           hidden={!isExporting || showOriginal || activeCompareView !== 'off'}
         />
+        {activePanel === Panel.Variations && <VariationsView />}
         <SpeedEditOverlay />
         <ViewerModePill />
       </div>

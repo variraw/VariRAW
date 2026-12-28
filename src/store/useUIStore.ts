@@ -8,7 +8,7 @@ import { ImageFile, DEFAULT_MERGE_SETTINGS, MergeKind, MergePreview, MergeSettin
 import { Panel, UiVisibility, PanelRegion, CollapsibleSectionsState } from '../types/ui';
 import { WorkspaceState } from '../types/settings';
 import { useEditorStore } from './useEditorStore';
-import { pickCropGeometry } from '../utils/adjustments';
+import { BasicAdjustment, pickCropGeometry } from '../utils/adjustments';
 
 export type SwitcherPlacement = 'bottom' | 'right' | 'left' | 'top';
 
@@ -76,6 +76,7 @@ const PHOTO_PANELS: Panel[] = [
   Panel.Export,
   Panel.Tethering,
   Panel.Adjustments,
+  Panel.Variations,
   Panel.Crop,
   Panel.Masks,
   Panel.Ai,
@@ -127,6 +128,7 @@ const DEFAULT_PANEL_DEFAULT_REGIONS: Partial<Record<Panel, PanelRegion>> = {
   [Panel.Inspector]: 'rightTop',
   [Panel.Effects]: 'rightTop',
   [Panel.Mixer]: 'rightTop',
+  [Panel.Variations]: 'rightTop',
 };
 
 export const DEFAULT_PANEL_WIDTH = 350;
@@ -189,7 +191,15 @@ const defaultLayout = (mode: WorkspaceMode, isTetheringSupported: boolean) =>
         panelLayout: {
           leftTop: [Panel.Metadata, Panel.FolderTree, Panel.Export, ...(isTetheringSupported ? [Panel.Tethering] : [])],
           leftBottom: [],
-          rightTop: [Panel.Adjustments, Panel.Crop, Panel.Masks, Panel.Ai, Panel.Presets, Panel.History],
+          rightTop: [
+            Panel.Adjustments,
+            Panel.Variations,
+            Panel.Crop,
+            Panel.Masks,
+            Panel.Ai,
+            Panel.Presets,
+            Panel.History,
+          ],
           rightBottom: [],
         },
         activePanels: { leftTop: Panel.FolderTree, leftBottom: null, rightTop: Panel.Adjustments, rightBottom: null },
@@ -244,10 +254,12 @@ export function reconcileWorkspace(
     });
   });
 
-  defaultPlacedPanels.forEach((panel) => {
+  defaultPlacedPanels.forEach((panel, index) => {
     if (!seenPanels.has(panel)) {
       const targetRegion = DEFAULT_PANEL_DEFAULT_REGIONS[panel] || 'leftTop';
-      sanitizedLayout[targetRegion].push(panel);
+      const region = sanitizedLayout[targetRegion];
+      const previousIndex = region.indexOf(defaultPlacedPanels[index - 1]!);
+      region.splice(previousIndex < 0 ? region.length : previousIndex + 1, 0, panel);
       seenPanels.add(panel);
     }
   });
@@ -511,6 +523,7 @@ export interface UIState {
   renderedPanel: Panel | null;
   panelRequest: number;
   slideDirection: number;
+  variationParameter: BasicAdjustment;
   collapsibleSectionsState: CollapsibleSectionsState;
   isColorGradingExpanded: boolean;
   isColorMixerExpanded: boolean;
@@ -585,7 +598,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   panelLayout: {
     leftTop: [Panel.Metadata, Panel.FolderTree, Panel.Export],
     leftBottom: [],
-    rightTop: [Panel.Adjustments, Panel.Crop, Panel.Masks, Panel.Ai, Panel.Presets, Panel.History],
+    rightTop: [Panel.Adjustments, Panel.Variations, Panel.Crop, Panel.Masks, Panel.Ai, Panel.Presets, Panel.History],
     rightBottom: [],
   },
   activePanels: {
@@ -607,6 +620,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   renderedPanel: Panel.Adjustments,
   panelRequest: 0,
   slideDirection: 1,
+  variationParameter: BasicAdjustment.Exposure,
   collapsibleSectionsState: { basic: true, color: false, curves: true, details: false, effects: false },
   isColorGradingExpanded: false,
   isColorMixerExpanded: false,

@@ -1062,6 +1062,10 @@
       },
       "vc": "VK"
     },
+    "variations": {
+      "next": "Volgende",
+      "title": "Variaties"
+    },
     "viewer": {
       "openFailed": "Kan het tweede venster niet openen: {{error}}",
       "windowTitle": "RapidRAW-viewer"

@@ -39,6 +39,7 @@ import MasksPanel from './components/panel/right/MasksPanel';
 import AIPanel from './components/panel/right/AIPanel';
 import PresetsPanel from './components/panel/right/PresetsPanel';
 import HistoryPanel from './components/panel/right/HistoryPanel';
+import VariationsPanel from './components/panel/right/VariationsPanel';
 import TetheringPanel from './components/panel/right/TetheringPanel';
 import ProjectPanel from './components/video/ProjectPanel';
 import InspectorPanel from './components/video/inspector/InspectorPanel';
@@ -896,6 +897,8 @@ function App() {
           );
         case Panel.History:
           return <HistoryPanel />;
+        case Panel.Variations:
+          return <VariationsPanel />;
         case Panel.Tethering:
           return <TetheringPanel onLibraryRefresh={handleLibraryRefresh} onImageSelect={handleImageSelect} />;
         case Panel.MediaPool:

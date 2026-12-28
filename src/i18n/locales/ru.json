@@ -1158,6 +1158,10 @@
       },
       "vc": "ВК"
     },
+    "variations": {
+      "next": "Далее",
+      "title": "Вариации"
+    },
     "viewer": {
       "openFailed": "Не удалось открыть второе окно: {{error}}",
       "windowTitle": "Просмотр RapidRAW"

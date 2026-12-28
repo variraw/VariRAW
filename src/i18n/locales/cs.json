@@ -1158,6 +1158,10 @@
       },
       "vc": "VC"
     },
+    "variations": {
+      "next": "Další",
+      "title": "Variace"
+    },
     "viewer": {
       "openFailed": "Druhé okno nelze otevřít: {{error}}",
       "windowTitle": "Prohlížeč RapidRAW"

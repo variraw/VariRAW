@@ -12,8 +12,8 @@ interface ImageLayer {
 export const isPreviewInterrupted = (error: unknown) =>
   String(error).includes('No original image loaded') || String(error).includes('cancelled');
 
-export const renderPreviewUrl = async (jsAdjustments: unknown) => {
-  const imageData: Uint8Array = await invoke(Invokes.GeneratePresetPreview, { jsAdjustments });
+export const renderPreviewUrl = async (jsAdjustments: unknown, size = 400) => {
+  const imageData: Uint8Array = await invoke(Invokes.GeneratePresetPreview, { jsAdjustments, size });
   return URL.createObjectURL(new Blob([new Uint8Array(imageData)], { type: 'image/jpeg' }));
 };
 

@@ -1062,6 +1062,10 @@
       },
       "vc": "BSA"
     },
+    "variations": {
+      "next": "Tiếp theo",
+      "title": "Biến thể"
+    },
     "viewer": {
       "openFailed": "Không mở được cửa sổ thứ hai: {{error}}",
       "windowTitle": "Trình xem RapidRAW"

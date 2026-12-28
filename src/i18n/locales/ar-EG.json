@@ -1254,6 +1254,10 @@
       },
       "vc": "VC"
     },
+    "variations": {
+      "next": "التالي",
+      "title": "التنويعات"
+    },
     "viewer": {
       "openFailed": "تعذّر فتح النافذة الثانية: {{error}}",
       "windowTitle": "عارض RapidRAW"
