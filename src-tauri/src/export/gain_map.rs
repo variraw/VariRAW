@@ -93,7 +93,7 @@ fn segment(marker: u8, parts: &[&[u8]]) -> Vec<u8> {
 
 fn gain_map_xmp(max_log2: f32) -> String {
     format!(
-        "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"RapidRAW\">\n \
+        "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"VariRAW\">\n \
 <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  \
 <rdf:Description rdf:about=\"\" xmlns:hdrgm=\"http://ns.adobe.com/hdr-gain-map/1.0/\" \
 hdrgm:Version=\"1.0\" hdrgm:GainMapMin=\"0\" hdrgm:GainMapMax=\"{max}\" hdrgm:Gamma=\"1\" \
@@ -131,7 +131,7 @@ fn primary_xmp(existing: Option<&[u8]>, gain_map_length: usize) -> Option<Vec<u8
             format!("{}{}{}", &existing[..end], description, &existing[end..])
         }
         None => format!(
-            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"RapidRAW\">\n \
+            "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"VariRAW\">\n \
 <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n{} {}\n</x:xmpmeta>",
             description, RDF_END
         ),

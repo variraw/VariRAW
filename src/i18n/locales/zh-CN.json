@@ -1043,7 +1043,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW 无法解码此 RAW 文件，因此您看到和编辑的是相机内嵌的 JPEG 预览。画质会低于真正的 RAW，可调整的空间也更小。"
+      "embeddedPreview": "VariRAW 无法解码此 RAW 文件，因此您看到和编辑的是相机内嵌的 JPEG 预览。画质会低于真正的 RAW，可调整的空间也更小。"
     },
     "toolbar": {
       "history": "历史记录",
@@ -1073,7 +1073,7 @@
     },
     "viewer": {
       "openFailed": "无法打开第二窗口：{{error}}",
-      "windowTitle": "RapidRAW 查看器"
+      "windowTitle": "VariRAW 查看器"
     }
   },
   "export": {
@@ -1225,7 +1225,7 @@
     "close": {
       "cancel": "取消",
       "closeAnyway": "仍然关闭",
-      "message": "等待同步到 Immich 的编辑：{{number}}。它们会保留在这台电脑上，并在下次运行 RapidRAW 且 Immich 可用时发送。",
+      "message": "等待同步到 Immich 的编辑：{{number}}。它们会保留在这台电脑上，并在下次运行 VariRAW 且 Immich 可用时发送。",
       "title": "编辑尚未同步到 Immich"
     },
     "export": {
@@ -1578,7 +1578,7 @@
     },
     "splash": {
       "addFolder": "添加文件夹",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "继续会话",
       "contribute": "在 GitHub 上贡献",
       "descriptionAndroid": "一款极速、GPU 加速的 RAW 图像编辑器。打开图库以开始。",
@@ -1807,7 +1807,7 @@
         "smartAsAlbums": "作为普通相册保留的智能相册"
       },
       "startFromEdits": "从 Lightroom 的编辑开始",
-      "startFromEditsTooltip": "尚未在 RapidRAW 中编辑的照片将从其 Lightroom 编辑开始，包括裁剪和拉直。蒙版、污点去除、镜头校正和相机配置文件不会转换。",
+      "startFromEditsTooltip": "尚未在 VariRAW 中编辑的照片将从其 Lightroom 编辑开始，包括裁剪和拉直。蒙版、污点去除、镜头校正和相机配置文件不会转换。",
       "warnings_other": "{{count}} 个警告",
       "import": "导入",
       "cancel": "取消",
@@ -1823,7 +1823,7 @@
       "showPhotos": "显示照片",
       "synced_other": "已应用来自 {{name}} 的 {{count}} 项更改",
       "keepSynced": "与 Lightroom 保持同步",
-      "keepSyncedTooltip": "只要 Lightroom 关闭了此目录，RapidRAW 就会读取其中的更改。在 Lightroom 中安装 RapidRAW 插件后，这里所做的更改也会写回目录。"
+      "keepSyncedTooltip": "只要 Lightroom 关闭了此目录，VariRAW 就会读取其中的更改。在 Lightroom 中安装 RapidRAW 插件后，这里所做的更改也会写回目录。"
     },
     "navigator": {
       "sections": {
@@ -2446,7 +2446,7 @@
       },
       "storageTitle": "存储",
       "title": "数据管理",
-      "totalUsed": "RapidRAW 在此设备上占用了 {{size}}。"
+      "totalUsed": "VariRAW 在此设备上占用了 {{size}}。"
     },
     "general": {
       "checkForUpdates": "检查更新",
@@ -2464,7 +2464,7 @@
       "hideCollapsedPanels": "隐藏折叠的面板",
       "hideCollapsedPanelsDesc": "折叠的侧边面板会消失，而不是留下一道窄条。可通过底部栏或其快捷键重新打开。",
       "nativeTitlebar": "原生标题栏",
-      "nativeTitlebarDesc": "使用系统窗口标题栏，而非 RapidRAW 自带的标题栏。",
+      "nativeTitlebarDesc": "使用系统窗口标题栏，而非 VariRAW 自带的标题栏。",
       "neutralGreyCanvas": "中性灰画布",
       "neutralGreyCanvasDesc": "无论使用何种主题，都在中性灰背景上显示照片，便于判断色彩和曝光。",
       "poppins": "Poppins",
@@ -2789,7 +2789,7 @@
         "title": "在其他程序中编辑"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "解码和编码视频与音频。RapidRAW 自带一份副本。",
+      "ffmpegDesc": "解码和编码视频与音频。VariRAW 自带一份副本。",
       "ffmpegBundledDesc": "视频使用内置的 FFmpeg {{version}}。",
       "ffmpegMissing": "无法加载 FFmpeg 库，因此视频保持隐藏。",
       "hdr": {
@@ -2870,7 +2870,7 @@
       "rawDecodingUnavailable": "此 GPU 无法运行 RAW 解码，因此 RAW 文件在 CPU 上解码。",
       "renderScale": "渲染分辨率缩放",
       "renderScaleDesc": "相对于显示器。在高分辨率屏幕上，数值越低越快，但清晰度会降低。",
-      "restartRequired": "重启 RapidRAW 以应用这些更改。",
+      "restartRequired": "重启 VariRAW 以应用这些更改。",
       "saveRelaunch": "保存并重新启动",
       "smallThumbnailRes": "网格缩略图分辨率",
       "smallThumbnailResDesc": "图库网格中缩略图的尺寸。越高越清晰，但生成时间更长。",
@@ -2963,7 +2963,7 @@
         "stopSyncing": "停止同步",
         "lastRead": "于 {{date}} 从 Lightroom 读取",
         "closeLightroom": "此目录已在 Lightroom 中打开。关闭 Lightroom 后会读取其中的更改。",
-        "stopSyncingMessage": "RapidRAW 将停止读取 {{name}} 中的更改，也不再向其发送更改。已导入的照片、关键字和相册会保留。"
+        "stopSyncingMessage": "VariRAW 将停止读取 {{name}} 中的更改，也不再向其发送更改。已导入的照片、关键字和相册会保留。"
       },
       "importDescription": "从 Lightroom Classic、Capture One、darktable 或 digiKam 导入评分、标签、关键字和相册。"
     }
@@ -3808,7 +3808,7 @@
       "text": "文本"
     },
     "toasts": {
-      "invalidProject": "不是 RapidRAW 视频项目。",
+      "invalidProject": "不是 VariRAW 视频项目。",
       "openFailed": "无法打开项目。",
       "playbackFailed": "无法播放。",
       "saveFailed": "无法保存项目。",
@@ -3822,7 +3822,7 @@
     },
     "gpuRenderer": {
       "title": "无法使用视频编辑",
-      "message": "视频编辑需要{{setting}}。请在 {{settings}} › {{category}} 中开启，然后重新启动 RapidRAW。",
+      "message": "视频编辑需要{{setting}}。请在 {{settings}} › {{category}} 中开启，然后重新启动 VariRAW。",
       "openSettings": "打开设置"
     },
     "tracking": {

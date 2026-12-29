@@ -56,7 +56,7 @@ pub async fn immich_test_connection(
     let version_text = format!("{}.{}.{}", version.0, version.1, version.2);
     if version < MIN_VERSION {
         return Err(format!(
-            "Immich {version_text} is too old. RapidRAW needs Immich {}.{}.{} or newer.",
+            "Immich {version_text} is too old. VariRAW needs Immich {}.{}.{} or newer.",
             MIN_VERSION.0, MIN_VERSION.1, MIN_VERSION.2
         ));
     }

@@ -1091,7 +1091,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW no ha pogut descodificar aquest fitxer RAW, així que estàs veient i editant la previsualització JPEG incrustada de la càmera. Espera menys qualitat i menys marge d'edició que amb un RAW real."
+      "embeddedPreview": "VariRAW no ha pogut descodificar aquest fitxer RAW, així que estàs veient i editant la previsualització JPEG incrustada de la càmera. Espera menys qualitat i menys marge d'edició que amb un RAW real."
     },
     "toolbar": {
       "history": "Historial",
@@ -1121,7 +1121,7 @@
     },
     "viewer": {
       "openFailed": "No s'ha pogut obrir la segona finestra: {{error}}",
-      "windowTitle": "Visor del RapidRAW"
+      "windowTitle": "Visor del VariRAW"
     }
   },
   "export": {
@@ -1275,7 +1275,7 @@
     "close": {
       "cancel": "Cancel·la",
       "closeAnyway": "Tanca igualment",
-      "message": "Edicions pendents d'enviar a Immich: {{number}}. Es queden en aquest ordinador i s'enviaran la propera vegada que RapidRAW s'executi i Immich estigui disponible.",
+      "message": "Edicions pendents d'enviar a Immich: {{number}}. Es queden en aquest ordinador i s'enviaran la propera vegada que VariRAW s'executi i Immich estigui disponible.",
       "title": "Edicions encara no a Immich"
     },
     "export": {
@@ -1638,7 +1638,7 @@
     },
     "splash": {
       "addFolder": "Afegir carpeta",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Continuar sessió",
       "contribute": "Contribuir a GitHub",
       "descriptionAndroid": "Un editor d'imatges RAW increïblement ràpid i accelerat per GPU. Obriu la biblioteca per començar.",
@@ -1877,7 +1877,7 @@
         "smartAsAlbums": "Àlbums intel·ligents desats com a àlbums"
       },
       "startFromEdits": "Parteix de les edicions de Lightroom",
-      "startFromEditsTooltip": "Les fotos encara no editades a RapidRAW parteixen de les edicions de Lightroom, inclosos el retall i l’adreçament. Les màscares, l’eliminació de taques, les correccions d’objectiu i els perfils de càmera no es traslladen.",
+      "startFromEditsTooltip": "Les fotos encara no editades a VariRAW parteixen de les edicions de Lightroom, inclosos el retall i l’adreçament. Les màscares, l’eliminació de taques, les correccions d’objectiu i els perfils de càmera no es traslladen.",
       "warnings_one": "{{count}} avís",
       "warnings_many": "{{count}} avisos",
       "warnings_other": "{{count}} avisos",
@@ -1897,7 +1897,7 @@
       "synced_many": "{{count}} canvis de {{name}} aplicats",
       "synced_other": "{{count}} canvis de {{name}} aplicats",
       "keepSynced": "Mantén sincronitzat amb Lightroom",
-      "keepSyncedTooltip": "RapidRAW recull els canvis d’aquest catàleg sempre que Lightroom el té tancat. Amb el connector de RapidRAW a Lightroom, els canvis fets aquí també tornen al catàleg."
+      "keepSyncedTooltip": "VariRAW recull els canvis d’aquest catàleg sempre que Lightroom el té tancat. Amb el connector de RapidRAW a Lightroom, els canvis fets aquí també tornen al catàleg."
     },
     "navigator": {
       "sections": {
@@ -2565,7 +2565,7 @@
       },
       "storageTitle": "Emmagatzematge",
       "title": "Gestió de dades",
-      "totalUsed": "RapidRAW està fent servir {{size}} en aquest dispositiu."
+      "totalUsed": "VariRAW està fent servir {{size}} en aquest dispositiu."
     },
     "general": {
       "checkForUpdates": "Cercar actualitzacions",
@@ -2583,7 +2583,7 @@
       "hideCollapsedPanels": "Amagar els panells plegats",
       "hideCollapsedPanelsDesc": "Els taulers laterals plegats desapareixen en lloc de deixar una franja estreta. Torna'ls a obrir des de la barra inferior o amb les seves dreceres.",
       "nativeTitlebar": "Barra de títol nativa",
-      "nativeTitlebarDesc": "Utilitza la barra de títol del sistema en lloc de la de RapidRAW.",
+      "nativeTitlebarDesc": "Utilitza la barra de títol del sistema en lloc de la de VariRAW.",
       "neutralGreyCanvas": "Llenç gris neutre",
       "neutralGreyCanvasDesc": "Mostra les fotos sobre gris neutre per valorar el color i l'exposició, sigui quin sigui el tema.",
       "poppins": "Poppins",
@@ -2908,7 +2908,7 @@
         "title": "Edita a"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Descodifica i codifica vídeo i àudio. RapidRAW n'inclou la seva pròpia còpia.",
+      "ffmpegDesc": "Descodifica i codifica vídeo i àudio. VariRAW n'inclou la seva pròpia còpia.",
       "ffmpegBundledDesc": "Els vídeos fan servir l'FFmpeg {{version}} integrat.",
       "ffmpegMissing": "No s'han pogut carregar les biblioteques d'FFmpeg, per això els vídeos queden ocults.",
       "hdr": {
@@ -2989,7 +2989,7 @@
       "rawDecodingUnavailable": "Aquesta GPU no pot fer la descodificació RAW, així que els fitxers RAW es descodifiquen a la CPU.",
       "renderScale": "Escala de resolució de renderització",
       "renderScaleDesc": "Respecte a la teva pantalla. Els valors més baixos són més ràpids en pantalles d'alta resolució, però menys nítids.",
-      "restartRequired": "Reinicia RapidRAW per aplicar aquests canvis.",
+      "restartRequired": "Reinicia VariRAW per aplicar aquests canvis.",
       "saveRelaunch": "Desar i Reiniciar",
       "smallThumbnailRes": "Resolució de les miniatures de la quadrícula",
       "smallThumbnailResDesc": "Mida de les miniatures de la quadrícula de la biblioteca. Més alta és més nítida, però triga més a generar-se.",
@@ -3090,7 +3090,7 @@
         "stopSyncing": "Deixa de sincronitzar",
         "lastRead": "llegit de Lightroom {{date}}",
         "closeLightroom": "Lightroom té aquest catàleg obert. Els canvis es llegeixen quan es tanca Lightroom.",
-        "stopSyncingMessage": "RapidRAW deixarà de llegir canvis de {{name}} i d’enviar-n’hi. Les fotos, paraules clau i àlbums ja importats es conserven."
+        "stopSyncingMessage": "VariRAW deixarà de llegir canvis de {{name}} i d’enviar-n’hi. Les fotos, paraules clau i àlbums ja importats es conserven."
       },
       "importDescription": "Porta puntuacions, etiquetes, paraules clau i àlbums des de Lightroom Classic, Capture One, darktable o digiKam."
     }
@@ -3949,7 +3949,7 @@
       "text": "Text"
     },
     "toasts": {
-      "invalidProject": "No és un projecte de vídeo de RapidRAW.",
+      "invalidProject": "No és un projecte de vídeo de VariRAW.",
       "openFailed": "No s'ha pogut obrir el projecte.",
       "playbackFailed": "No s'ha pogut reproduir.",
       "saveFailed": "No s'ha pogut desar el projecte.",
@@ -3964,7 +3964,7 @@
     },
     "gpuRenderer": {
       "title": "Edició de vídeo no disponible",
-      "message": "L'edició de vídeo necessita {{setting}}. Activa-ho a {{settings}} › {{category}} i reinicia RapidRAW.",
+      "message": "L'edició de vídeo necessita {{setting}}. Activa-ho a {{settings}} › {{category}} i reinicia VariRAW.",
       "openSettings": "Obre la configuració"
     },
     "tracking": {

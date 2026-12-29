@@ -668,7 +668,7 @@ fn collect_metadata_from_source(
         apply_sidecar_field_overrides(&mut metadata, &map);
     }
 
-    metadata.set_tag(ExifTag::Software("RapidRAW".to_string()));
+    metadata.set_tag(ExifTag::Software("VariRAW".to_string()));
     metadata.set_tag(ExifTag::Orientation(vec![1u16]));
     metadata.set_tag(ExifTag::ColorSpace(vec![if is_srgb {
         EXIF_COLOR_SPACE_SRGB
@@ -910,7 +910,7 @@ fn build_export_xmp(xmp: &ExportXmp, source_xmp: Option<&str>) -> Option<String>
 
     Some(format!(
         "<?xpacket begin=\"\u{feff}\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n\
-<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"RapidRAW\">\n \
+<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"VariRAW\">\n \
 <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n\
 {} </rdf:RDF>\n\
 </x:xmpmeta>\n\

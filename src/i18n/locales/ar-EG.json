@@ -1235,7 +1235,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "تعذّر على RapidRAW فك ترميز ملف RAW هذا، لذلك تعرض وتعدّل معاينة JPEG التي ضمّنتها الكاميرا في الملف. توقّع جودة أقل ومرونة تعديل أقل مقارنةً بملف RAW الحقيقي."
+      "embeddedPreview": "تعذّر على VariRAW فك ترميز ملف RAW هذا، لذلك تعرض وتعدّل معاينة JPEG التي ضمّنتها الكاميرا في الملف. توقّع جودة أقل ومرونة تعديل أقل مقارنةً بملف RAW الحقيقي."
     },
     "toolbar": {
       "history": "السجل",
@@ -1265,7 +1265,7 @@
     },
     "viewer": {
       "openFailed": "تعذّر فتح النافذة الثانية: {{error}}",
-      "windowTitle": "عارض RapidRAW"
+      "windowTitle": "عارض VariRAW"
     }
   },
   "export": {
@@ -1425,7 +1425,7 @@
     "close": {
       "cancel": "إلغاء",
       "closeAnyway": "الإغلاق على أي حال",
-      "message": "تعديلات بانتظار Immich: {{number}}. تبقى على هذا الكمبيوتر، وتُرسل في المرة التالية التي يعمل فيها RapidRAW ويكون Immich متاحًا.",
+      "message": "تعديلات بانتظار Immich: {{number}}. تبقى على هذا الكمبيوتر، وتُرسل في المرة التالية التي يعمل فيها VariRAW ويكون Immich متاحًا.",
       "title": "التعديلات غير موجودة في Immich بعد"
     },
     "export": {
@@ -1818,7 +1818,7 @@
     },
     "splash": {
       "addFolder": "إضافة مجلد",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "متابعة الجلسة",
       "contribute": "المساهمة على GitHub",
       "descriptionAndroid": "محرر صور RAW سريع للغاية ومُسرَّع بالمعالجة الرسومية. افتح المكتبة للبدء.",
@@ -2072,7 +2072,7 @@
         "smartAsAlbums": "ألبومات ذكية محفوظة كألبومات عادية"
       },
       "startFromEdits": "البدء من تعديلات Lightroom",
-      "startFromEditsTooltip": "تبدأ الصور التي لم تُعدَّل بعد في RapidRAW من تعديلاتها في Lightroom، بما في ذلك القص والتسوية. لا تُنقل الأقنعة وإزالة البقع وتصحيحات العدسة وملفات تعريف الكاميرا.",
+      "startFromEditsTooltip": "تبدأ الصور التي لم تُعدَّل بعد في VariRAW من تعديلاتها في Lightroom، بما في ذلك القص والتسوية. لا تُنقل الأقنعة وإزالة البقع وتصحيحات العدسة وملفات تعريف الكاميرا.",
       "warnings_zero": "لا توجد تحذيرات",
       "warnings_one": "تحذير واحد",
       "warnings_two": "تحذيران",
@@ -2098,7 +2098,7 @@
       "synced_many": "تم تطبيق {{count}} تغييرًا من {{name}}",
       "synced_other": "تم تطبيق {{count}} تغيير من {{name}}",
       "keepSynced": "المزامنة المستمرة مع Lightroom",
-      "keepSyncedTooltip": "يقرأ RapidRAW تغييرات هذا الكتالوج كلما كان مغلقًا في Lightroom. ومع إضافة RapidRAW في Lightroom، تُرسل التغييرات التي تُجرى هنا إلى الكتالوج أيضًا."
+      "keepSyncedTooltip": "يقرأ VariRAW تغييرات هذا الكتالوج كلما كان مغلقًا في Lightroom. ومع إضافة RapidRAW في Lightroom، تُرسل التغييرات التي تُجرى هنا إلى الكتالوج أيضًا."
     },
     "navigator": {
       "sections": {
@@ -2853,7 +2853,7 @@
       },
       "storageTitle": "التخزين",
       "title": "إدارة البيانات",
-      "totalUsed": "يستخدم RapidRAW مساحة {{size}} على هذا الجهاز."
+      "totalUsed": "يستخدم VariRAW مساحة {{size}} على هذا الجهاز."
     },
     "general": {
       "checkForUpdates": "التحقق من التحديثات",
@@ -2871,7 +2871,7 @@
       "hideCollapsedPanels": "إخفاء اللوحات المطوية",
       "hideCollapsedPanelsDesc": "تختفي اللوحات الجانبية المطوية بدلًا من ترك شريط ضيق. أعد فتحها من الشريط السفلي أو باختصاراتها.",
       "nativeTitlebar": "شريط العنوان الأصلي",
-      "nativeTitlebarDesc": "يستخدم شريط عنوان النافذة الخاص بالنظام بدلًا من شريط RapidRAW.",
+      "nativeTitlebarDesc": "يستخدم شريط عنوان النافذة الخاص بالنظام بدلًا من شريط VariRAW.",
       "neutralGreyCanvas": "منطقة عرض رمادية محايدة",
       "neutralGreyCanvasDesc": "يعرض الصور على خلفية رمادية محايدة لتقييم الألوان والتعريض، بغض النظر عن السمة.",
       "poppins": "Poppins",
@@ -3196,7 +3196,7 @@
         "title": "تعديل في"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "يفك ترميز الفيديو والصوت ويرمّزهما. يأتي RapidRAW بنسخته الخاصة.",
+      "ffmpegDesc": "يفك ترميز الفيديو والصوت ويرمّزهما. يأتي VariRAW بنسخته الخاصة.",
       "ffmpegBundledDesc": "تستخدم الفيديوهات FFmpeg المدمج، الإصدار {{version}}.",
       "ffmpegMissing": "تعذّر تحميل مكتبات FFmpeg، لذا تبقى مقاطع الفيديو مخفية.",
       "hdr": {
@@ -3277,7 +3277,7 @@
       "rawDecodingUnavailable": "لا يستطيع معالج الرسومات هذا تشغيل فك ترميز RAW، لذا تُفك ملفات RAW على CPU.",
       "renderScale": "مقياس دقة التصيير",
       "renderScaleDesc": "نسبةً إلى شاشتك. القيم الأقل أسرع على الشاشات عالية الدقة، لكنها أقل حدة.",
-      "restartRequired": "أعد تشغيل RapidRAW لتطبيق التغييرات.",
+      "restartRequired": "أعد تشغيل VariRAW لتطبيق التغييرات.",
       "saveRelaunch": "حفظ وإعادة التشغيل",
       "smallThumbnailRes": "دقة الصور المصغرة في الشبكة",
       "smallThumbnailResDesc": "حجم الصور المصغرة في شبكة المكتبة. الدقة الأعلى أوضح، لكن إنشاءها يستغرق وقتًا أطول.",
@@ -3390,7 +3390,7 @@
         "stopSyncing": "إيقاف المزامنة",
         "lastRead": "آخر قراءة من Lightroom: {{date}}",
         "closeLightroom": "هذا الكتالوج مفتوح في Lightroom. تُقرأ تغييراته بعد إغلاق Lightroom.",
-        "stopSyncingMessage": "سيتوقف RapidRAW عن قراءة التغييرات من {{name}} وعن إرسال التغييرات إليه. تبقى الصور والوسوم والألبومات التي سبق استيرادها."
+        "stopSyncingMessage": "سيتوقف VariRAW عن قراءة التغييرات من {{name}} وعن إرسال التغييرات إليه. تبقى الصور والوسوم والألبومات التي سبق استيرادها."
       },
       "importDescription": "يجلب التقييمات والتسميات والوسوم والألبومات من Lightroom Classic أو Capture One أو darktable أو digiKam."
     }
@@ -4288,7 +4288,7 @@
       "text": "النص"
     },
     "toasts": {
-      "invalidProject": "هذا ليس مشروع فيديو من RapidRAW.",
+      "invalidProject": "هذا ليس مشروع فيديو من VariRAW.",
       "openFailed": "تعذّر فتح المشروع.",
       "playbackFailed": "تعذّر التشغيل.",
       "saveFailed": "تعذّر حفظ المشروع.",
@@ -4306,7 +4306,7 @@
     },
     "gpuRenderer": {
       "title": "تحرير الفيديو غير متاح",
-      "message": "يحتاج تحرير الفيديو إلى {{setting}}. فعّله من {{settings}} › {{category}}، ثم أعد تشغيل RapidRAW.",
+      "message": "يحتاج تحرير الفيديو إلى {{setting}}. فعّله من {{settings}} › {{category}}، ثم أعد تشغيل VariRAW.",
       "openSettings": "فتح الإعدادات"
     },
     "tracking": {

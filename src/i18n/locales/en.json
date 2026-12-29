@@ -1043,7 +1043,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW couldn't decode this RAW file, so you're seeing and editing the camera's embedded JPEG preview. Expect lower quality and less editing headroom than a real RAW."
+      "embeddedPreview": "VariRAW couldn't decode this RAW file, so you're seeing and editing the camera's embedded JPEG preview. Expect lower quality and less editing headroom than a real RAW."
     },
     "toolbar": {
       "history": "History",
@@ -1073,7 +1073,7 @@
     },
     "viewer": {
       "openFailed": "Could not open the second window: {{error}}",
-      "windowTitle": "RapidRAW Viewer"
+      "windowTitle": "VariRAW Viewer"
     }
   },
   "export": {
@@ -1225,7 +1225,7 @@
     "close": {
       "cancel": "Cancel",
       "closeAnyway": "Close Anyway",
-      "message": "Edits waiting for Immich: {{number}}. They stay on this computer and are sent the next time RapidRAW runs and Immich is reachable.",
+      "message": "Edits waiting for Immich: {{number}}. They stay on this computer and are sent the next time VariRAW runs and Immich is reachable.",
       "title": "Edits not in Immich yet"
     },
     "export": {
@@ -1578,7 +1578,7 @@
     },
     "splash": {
       "addFolder": "Add Folder",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Continue Session",
       "contribute": "Contribute on GitHub",
       "descriptionAndroid": "A blazingly fast, GPU-accelerated RAW image editor. Open the library to begin.",
@@ -1812,7 +1812,7 @@
         "smartAsAlbums": "Smart albums kept as albums"
       },
       "startFromEdits": "Start from Lightroom's edits",
-      "startFromEditsTooltip": "Photos not yet edited in RapidRAW start from their Lightroom edits, including crop and straighten. Masks, spot removal, lens corrections and camera profiles don't carry over.",
+      "startFromEditsTooltip": "Photos not yet edited in VariRAW start from their Lightroom edits, including crop and straighten. Masks, spot removal, lens corrections and camera profiles don't carry over.",
       "warnings_one": "{{count}} warning",
       "warnings_other": "{{count}} warnings",
       "import": "Import",
@@ -1830,7 +1830,7 @@
       "synced_one": "{{count}} change from {{name}} applied",
       "synced_other": "{{count}} changes from {{name}} applied",
       "keepSynced": "Keep in sync with Lightroom",
-      "keepSyncedTooltip": "RapidRAW picks up changes to this catalog whenever Lightroom has it closed. With the RapidRAW plugin in Lightroom, changes made here go back to the catalog too."
+      "keepSyncedTooltip": "VariRAW picks up changes to this catalog whenever Lightroom has it closed. With the RapidRAW plugin in Lightroom, changes made here go back to the catalog too."
     },
     "navigator": {
       "sections": {
@@ -2469,7 +2469,7 @@
       },
       "storageTitle": "Storage",
       "title": "Data Management",
-      "totalUsed": "RapidRAW is using {{size}} on this device."
+      "totalUsed": "VariRAW is using {{size}} on this device."
     },
     "general": {
       "checkForUpdates": "Check for Updates",
@@ -2487,7 +2487,7 @@
       "hideCollapsedPanels": "Hide Collapsed Panels",
       "hideCollapsedPanelsDesc": "Collapsed side panels disappear instead of leaving a narrow strip. Reopen them from the bottom bar or with their shortcuts.",
       "nativeTitlebar": "Native Titlebar",
-      "nativeTitlebarDesc": "Uses the system window titlebar instead of RapidRAW's own.",
+      "nativeTitlebarDesc": "Uses the system window titlebar instead of VariRAW's own.",
       "neutralGreyCanvas": "Neutral Grey Canvas",
       "neutralGreyCanvasDesc": "Shows photos on neutral grey for judging color and exposure, whatever the theme.",
       "poppins": "Poppins",
@@ -2812,7 +2812,7 @@
         "title": "Edit In"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Decodes and encodes video and audio. RapidRAW ships its own copy.",
+      "ffmpegDesc": "Decodes and encodes video and audio. VariRAW ships its own copy.",
       "ffmpegBundledDesc": "Videos use the built-in FFmpeg {{version}}.",
       "ffmpegMissing": "The FFmpeg libraries could not be loaded, so videos stay hidden.",
       "hdr": {
@@ -2893,7 +2893,7 @@
       "rawDecodingUnavailable": "This GPU can't run RAW decoding, so RAW files are decoded on the CPU.",
       "renderScale": "Render Resolution Scale",
       "renderScaleDesc": "Relative to your display. Lower values are faster on high-resolution screens but less sharp.",
-      "restartRequired": "Restart RapidRAW to apply these changes.",
+      "restartRequired": "Restart VariRAW to apply these changes.",
       "saveRelaunch": "Save & Relaunch",
       "smallThumbnailRes": "Grid Thumbnail Resolution",
       "smallThumbnailResDesc": "Size of the thumbnails in the library grid. Higher is sharper but takes longer to generate.",
@@ -2990,7 +2990,7 @@
         "stopSyncing": "Stop Syncing",
         "lastRead": "read from Lightroom {{date}}",
         "closeLightroom": "Lightroom has this catalog open. Its changes are read once Lightroom is closed.",
-        "stopSyncingMessage": "RapidRAW stops reading changes from {{name}} and stops sending changes to it. Photos, keywords and albums that were already imported stay."
+        "stopSyncingMessage": "VariRAW stops reading changes from {{name}} and stops sending changes to it. Photos, keywords and albums that were already imported stay."
       },
       "importDescription": "Brings ratings, labels, keywords and albums over from Lightroom Classic, Capture One, darktable or digiKam."
     }
@@ -3836,7 +3836,7 @@
       "text": "Text"
     },
     "toasts": {
-      "invalidProject": "Not a RapidRAW video project.",
+      "invalidProject": "Not a VariRAW video project.",
       "openFailed": "Could not open project.",
       "playbackFailed": "Could not play.",
       "saveFailed": "Could not save project.",
@@ -3850,7 +3850,7 @@
     },
     "gpuRenderer": {
       "title": "Video editing is unavailable",
-      "message": "Video editing needs {{setting}}. Turn it on in {{settings}} › {{category}}, then relaunch RapidRAW.",
+      "message": "Video editing needs {{setting}}. Turn it on in {{settings}} › {{category}}, then relaunch VariRAW.",
       "openSettings": "Open Settings"
     },
     "tracking": {

@@ -399,7 +399,7 @@ impl ImportSource {
         }
         if count > 0 {
             self.warnings.push(format!(
-                "{} photos have colour labels RapidRAW has no colour for ({}); they were imported without a label",
+                "{} photos have colour labels VariRAW has no colour for ({}); they were imported without a label",
                 count,
                 unknown.join(", ")
             ));

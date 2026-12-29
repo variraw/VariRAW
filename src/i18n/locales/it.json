@@ -1091,7 +1091,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW non è riuscito a decodificare questo file RAW, quindi stai vedendo e modificando l'anteprima JPEG incorporata della fotocamera. Aspettati una qualità inferiore e meno margine di modifica rispetto a un vero RAW."
+      "embeddedPreview": "VariRAW non è riuscito a decodificare questo file RAW, quindi stai vedendo e modificando l'anteprima JPEG incorporata della fotocamera. Aspettati una qualità inferiore e meno margine di modifica rispetto a un vero RAW."
     },
     "toolbar": {
       "history": "Cronologia",
@@ -1121,7 +1121,7 @@
     },
     "viewer": {
       "openFailed": "Impossibile aprire la seconda finestra: {{error}}",
-      "windowTitle": "Visualizzatore RapidRAW"
+      "windowTitle": "Visualizzatore VariRAW"
     }
   },
   "export": {
@@ -1275,7 +1275,7 @@
     "close": {
       "cancel": "Annulla",
       "closeAnyway": "Chiudi comunque",
-      "message": "Modifiche in attesa di Immich: {{number}}. Restano su questo computer e verranno inviate la prossima volta che RapidRAW è in esecuzione e Immich è raggiungibile.",
+      "message": "Modifiche in attesa di Immich: {{number}}. Restano su questo computer e verranno inviate la prossima volta che VariRAW è in esecuzione e Immich è raggiungibile.",
       "title": "Modifiche non ancora su Immich"
     },
     "export": {
@@ -1638,7 +1638,7 @@
     },
     "splash": {
       "addFolder": "Aggiungi Cartella",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Continua Sessione",
       "contribute": "Contribuisci su GitHub",
       "descriptionAndroid": "Un editor di immagini RAW velocissimo e con accelerazione GPU. Apri la libreria per iniziare.",
@@ -1877,7 +1877,7 @@
         "smartAsAlbums": "Album smart mantenuti come album"
       },
       "startFromEdits": "Parti dalle modifiche di Lightroom",
-      "startFromEditsTooltip": "Le foto non ancora modificate in RapidRAW partono dalle modifiche di Lightroom, inclusi ritaglio e raddrizzamento. Maschere, rimozione macchie, correzioni dell’obiettivo e profili fotocamera non vengono trasferiti.",
+      "startFromEditsTooltip": "Le foto non ancora modificate in VariRAW partono dalle modifiche di Lightroom, inclusi ritaglio e raddrizzamento. Maschere, rimozione macchie, correzioni dell’obiettivo e profili fotocamera non vengono trasferiti.",
       "warnings_one": "{{count}} avviso",
       "warnings_many": "{{count}} avvisi",
       "warnings_other": "{{count}} avvisi",
@@ -1897,7 +1897,7 @@
       "synced_many": "{{count}} modifiche da {{name}} applicate",
       "synced_other": "{{count}} modifiche da {{name}} applicate",
       "keepSynced": "Mantieni sincronizzato con Lightroom",
-      "keepSyncedTooltip": "RapidRAW acquisisce le modifiche a questo catalogo ogni volta che Lightroom lo ha chiuso. Con il plug-in RapidRAW in Lightroom, anche le modifiche fatte qui tornano nel catalogo."
+      "keepSyncedTooltip": "VariRAW acquisisce le modifiche a questo catalogo ogni volta che Lightroom lo ha chiuso. Con il plug-in RapidRAW in Lightroom, anche le modifiche fatte qui tornano nel catalogo."
     },
     "navigator": {
       "sections": {
@@ -2565,7 +2565,7 @@
       },
       "storageTitle": "Archiviazione",
       "title": "Gestione Dati",
-      "totalUsed": "RapidRAW sta usando {{size}} su questo dispositivo."
+      "totalUsed": "VariRAW sta usando {{size}} su questo dispositivo."
     },
     "general": {
       "checkForUpdates": "Controlla Aggiornamenti",
@@ -2583,7 +2583,7 @@
       "hideCollapsedPanels": "Nascondi Pannelli Ridotti",
       "hideCollapsedPanelsDesc": "I pannelli laterali ridotti scompaiono invece di lasciare una striscia stretta. Riaprili dalla barra inferiore o con le relative scorciatoie.",
       "nativeTitlebar": "Barra del Titolo Nativa",
-      "nativeTitlebarDesc": "Usa la barra del titolo di sistema invece di quella di RapidRAW.",
+      "nativeTitlebarDesc": "Usa la barra del titolo di sistema invece di quella di VariRAW.",
       "neutralGreyCanvas": "Tela grigio neutro",
       "neutralGreyCanvasDesc": "Mostra le foto su grigio neutro per valutare colore ed esposizione, con qualsiasi tema.",
       "poppins": "Poppins",
@@ -2908,7 +2908,7 @@
         "title": "Modifica in"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Decodifica e codifica video e audio. RapidRAW include una propria copia.",
+      "ffmpegDesc": "Decodifica e codifica video e audio. VariRAW include una propria copia.",
       "ffmpegBundledDesc": "I video usano FFmpeg {{version}} integrato.",
       "ffmpegMissing": "Impossibile caricare le librerie FFmpeg, quindi i video restano nascosti.",
       "hdr": {
@@ -2989,7 +2989,7 @@
       "rawDecodingUnavailable": "Questa GPU non può eseguire la decodifica RAW, quindi i file RAW vengono decodificati sulla CPU.",
       "renderScale": "Scala Risoluzione Render",
       "renderScaleDesc": "Rispetto al display. Valori inferiori sono più veloci sugli schermi ad alta risoluzione, ma meno nitidi.",
-      "restartRequired": "Riavvia RapidRAW per applicare queste modifiche.",
+      "restartRequired": "Riavvia VariRAW per applicare queste modifiche.",
       "saveRelaunch": "Salva e Riavvia",
       "smallThumbnailRes": "Risoluzione delle miniature della griglia",
       "smallThumbnailResDesc": "Dimensione delle miniature nella griglia della libreria. Più alta è più nitida, ma richiede più tempo.",
@@ -3090,7 +3090,7 @@
         "stopSyncing": "Interrompi sincronizzazione",
         "lastRead": "letto da Lightroom {{date}}",
         "closeLightroom": "Lightroom ha questo catalogo aperto. Le modifiche vengono lette quando Lightroom viene chiuso.",
-        "stopSyncingMessage": "RapidRAW smetterà di leggere le modifiche da {{name}} e di inviargliene. Foto, parole chiave e album già importati restano."
+        "stopSyncingMessage": "VariRAW smetterà di leggere le modifiche da {{name}} e di inviargliene. Foto, parole chiave e album già importati restano."
       },
       "importDescription": "Porta valutazioni, etichette, parole chiave e album da Lightroom Classic, Capture One, darktable o digiKam."
     }
@@ -3949,7 +3949,7 @@
       "text": "Testo"
     },
     "toasts": {
-      "invalidProject": "Non è un progetto video di RapidRAW.",
+      "invalidProject": "Non è un progetto video di VariRAW.",
       "openFailed": "Impossibile aprire il progetto.",
       "playbackFailed": "Impossibile riprodurre.",
       "saveFailed": "Impossibile salvare il progetto.",
@@ -3964,7 +3964,7 @@
     },
     "gpuRenderer": {
       "title": "Montaggio video non disponibile",
-      "message": "Il montaggio video richiede {{setting}}. Attivalo in {{settings}} › {{category}}, poi riavvia RapidRAW.",
+      "message": "Il montaggio video richiede {{setting}}. Attivalo in {{settings}} › {{category}}, poi riavvia VariRAW.",
       "openSettings": "Apri impostazioni"
     },
     "tracking": {

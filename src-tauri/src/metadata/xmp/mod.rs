@@ -43,7 +43,7 @@ pub fn extract_xmp_hierarchy(content: &str) -> Vec<String> {
     extract_list(content, fields::HIERARCHY)
 }
 
-const NEW_XMP: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"RapidRAW\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\">\n  </rdf:Description>\n </rdf:RDF>\n</x:xmpmeta>\n";
+const NEW_XMP: &str = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"VariRAW\">\n <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n  <rdf:Description rdf:about=\"\">\n  </rdf:Description>\n </rdf:RDF>\n</x:xmpmeta>\n";
 const LISTING_TTL: Duration = Duration::from_secs(10);
 const FRESH: Duration = Duration::from_secs(2);
 const XMP_LOCK_STRIPES: usize = 16;

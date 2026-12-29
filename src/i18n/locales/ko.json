@@ -1043,7 +1043,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW가 이 RAW 파일을 디코딩하지 못해 카메라에 포함된 JPEG 미리보기를 표시하고 편집하고 있습니다. 실제 RAW보다 화질이 낮고 편집 여유도 적습니다."
+      "embeddedPreview": "VariRAW가 이 RAW 파일을 디코딩하지 못해 카메라에 포함된 JPEG 미리보기를 표시하고 편집하고 있습니다. 실제 RAW보다 화질이 낮고 편집 여유도 적습니다."
     },
     "toolbar": {
       "history": "기록",
@@ -1073,7 +1073,7 @@
     },
     "viewer": {
       "openFailed": "보조 창을 열 수 없습니다: {{error}}",
-      "windowTitle": "RapidRAW 뷰어"
+      "windowTitle": "VariRAW 뷰어"
     }
   },
   "export": {
@@ -1225,7 +1225,7 @@
     "close": {
       "cancel": "취소",
       "closeAnyway": "그래도 닫기",
-      "message": "Immich 전송 대기 중인 편집: {{number}}. 편집 내용은 이 컴퓨터에 남아 있으며, 다음에 RapidRAW를 실행하고 Immich에 연결되면 전송됩니다.",
+      "message": "Immich 전송 대기 중인 편집: {{number}}. 편집 내용은 이 컴퓨터에 남아 있으며, 다음에 VariRAW를 실행하고 Immich에 연결되면 전송됩니다.",
       "title": "아직 Immich에 없는 편집"
     },
     "export": {
@@ -1578,7 +1578,7 @@
     },
     "splash": {
       "addFolder": "폴더 추가",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "세션 계속하기",
       "contribute": "GitHub에서 기여하기",
       "descriptionAndroid": "매우 빠른 GPU 가속 RAW 이미지 편집기입니다. 라이브러리를 열어 시작하세요.",
@@ -1807,7 +1807,7 @@
         "smartAsAlbums": "일반 앨범으로 유지되는 스마트 앨범"
       },
       "startFromEdits": "Lightroom 편집에서 시작",
-      "startFromEditsTooltip": "RapidRAW에서 아직 편집하지 않은 사진은 자르기와 수평 맞추기를 포함한 Lightroom 편집에서 시작합니다. 마스크, 잡티 제거, 렌즈 보정, 카메라 프로필은 옮겨지지 않습니다.",
+      "startFromEditsTooltip": "VariRAW에서 아직 편집하지 않은 사진은 자르기와 수평 맞추기를 포함한 Lightroom 편집에서 시작합니다. 마스크, 잡티 제거, 렌즈 보정, 카메라 프로필은 옮겨지지 않습니다.",
       "warnings_other": "경고 {{count}}개",
       "import": "가져오기",
       "cancel": "취소",
@@ -1823,7 +1823,7 @@
       "showPhotos": "사진 보기",
       "synced_other": "{{name}}에서 변경 사항 {{count}}개를 적용했습니다",
       "keepSynced": "Lightroom과 계속 동기화",
-      "keepSyncedTooltip": "Lightroom에서 이 카탈로그가 닫혀 있을 때마다 RapidRAW가 변경 사항을 가져옵니다. Lightroom에 RapidRAW 플러그인을 설치하면 여기서 한 변경도 카탈로그로 돌아갑니다."
+      "keepSyncedTooltip": "Lightroom에서 이 카탈로그가 닫혀 있을 때마다 VariRAW가 변경 사항을 가져옵니다. Lightroom에 RapidRAW 플러그인을 설치하면 여기서 한 변경도 카탈로그로 돌아갑니다."
     },
     "navigator": {
       "sections": {
@@ -2446,7 +2446,7 @@
       },
       "storageTitle": "저장 공간",
       "title": "데이터 관리",
-      "totalUsed": "RapidRAW가 이 기기에서 {{size}}를 사용하고 있습니다."
+      "totalUsed": "VariRAW가 이 기기에서 {{size}}를 사용하고 있습니다."
     },
     "general": {
       "checkForUpdates": "업데이트 확인",
@@ -2464,7 +2464,7 @@
       "hideCollapsedPanels": "접힌 패널 숨기기",
       "hideCollapsedPanelsDesc": "접힌 사이드 패널을 좁은 띠로 남기지 않고 숨깁니다. 하단 바 또는 단축키로 다시 열 수 있습니다.",
       "nativeTitlebar": "네이티브 제목 표시줄",
-      "nativeTitlebarDesc": "RapidRAW 자체 제목 표시줄 대신 시스템 창 제목 표시줄을 사용합니다.",
+      "nativeTitlebarDesc": "VariRAW 자체 제목 표시줄 대신 시스템 창 제목 표시줄을 사용합니다.",
       "neutralGreyCanvas": "뉴트럴 그레이 캔버스",
       "neutralGreyCanvasDesc": "테마와 관계없이 색상과 노출을 판단할 수 있도록 뉴트럴 그레이 위에 사진을 표시합니다.",
       "poppins": "Poppins",
@@ -2789,7 +2789,7 @@
         "title": "다른 프로그램에서 편집"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "비디오와 오디오를 디코딩하고 인코딩합니다. RapidRAW에는 자체 사본이 포함되어 있습니다.",
+      "ffmpegDesc": "비디오와 오디오를 디코딩하고 인코딩합니다. VariRAW에는 자체 사본이 포함되어 있습니다.",
       "ffmpegBundledDesc": "동영상에는 내장 FFmpeg {{version}} 버전이 사용됩니다.",
       "ffmpegMissing": "FFmpeg 라이브러리를 불러올 수 없어 동영상이 표시되지 않습니다.",
       "hdr": {
@@ -2870,7 +2870,7 @@
       "rawDecodingUnavailable": "이 GPU에서는 RAW 디코딩을 실행할 수 없어 RAW 파일은 CPU에서 디코딩됩니다.",
       "renderScale": "렌더 해상도 배율",
       "renderScaleDesc": "디스플레이 기준입니다. 값이 낮을수록 고해상도 화면에서 빠르지만 덜 선명합니다.",
-      "restartRequired": "변경 사항을 적용하려면 RapidRAW를 다시 시작하세요.",
+      "restartRequired": "변경 사항을 적용하려면 VariRAW를 다시 시작하세요.",
       "saveRelaunch": "저장 및 다시 시작",
       "smallThumbnailRes": "그리드 썸네일 해상도",
       "smallThumbnailResDesc": "라이브러리 그리드 썸네일의 크기입니다. 높을수록 선명하지만 생성에 시간이 더 걸립니다.",
@@ -2963,7 +2963,7 @@
         "stopSyncing": "동기화 중지",
         "lastRead": "Lightroom에서 읽음 {{date}}",
         "closeLightroom": "Lightroom에서 이 카탈로그가 열려 있습니다. Lightroom을 닫으면 변경 사항을 읽습니다.",
-        "stopSyncingMessage": "RapidRAW가 {{name}}에서 변경 사항을 읽거나 보내는 것을 중지합니다. 이미 가져온 사진, 키워드, 앨범은 그대로 남습니다."
+        "stopSyncingMessage": "VariRAW가 {{name}}에서 변경 사항을 읽거나 보내는 것을 중지합니다. 이미 가져온 사진, 키워드, 앨범은 그대로 남습니다."
       },
       "importDescription": "Lightroom Classic, Capture One, darktable 또는 digiKam에서 평점, 레이블, 키워드, 앨범을 가져옵니다."
     }
@@ -3808,7 +3808,7 @@
       "text": "텍스트"
     },
     "toasts": {
-      "invalidProject": "RapidRAW 동영상 프로젝트가 아닙니다.",
+      "invalidProject": "VariRAW 동영상 프로젝트가 아닙니다.",
       "openFailed": "프로젝트를 열지 못했습니다.",
       "playbackFailed": "재생하지 못했습니다.",
       "saveFailed": "프로젝트를 저장하지 못했습니다.",
@@ -3822,7 +3822,7 @@
     },
     "gpuRenderer": {
       "title": "동영상 편집을 사용할 수 없음",
-      "message": "동영상 편집에는 {{setting}}이(가) 필요합니다. {{settings}} › {{category}}에서 켠 다음 RapidRAW를 다시 시작하세요.",
+      "message": "동영상 편집에는 {{setting}}이(가) 필요합니다. {{settings}} › {{category}}에서 켠 다음 VariRAW를 다시 시작하세요.",
       "openSettings": "설정 열기"
     },
     "tracking": {

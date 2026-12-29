@@ -1139,7 +1139,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW nepavyko iškoduoti šio RAW failo, todėl matote ir redaguojate įterptą fotoaparato JPEG peržiūrą. Tikėkitės prastesnės kokybės ir mažesnės redagavimo atsargos nei tikro RAW."
+      "embeddedPreview": "VariRAW nepavyko iškoduoti šio RAW failo, todėl matote ir redaguojate įterptą fotoaparato JPEG peržiūrą. Tikėkitės prastesnės kokybės ir mažesnės redagavimo atsargos nei tikro RAW."
     },
     "toolbar": {
       "history": "Istorija",
@@ -1169,7 +1169,7 @@
     },
     "viewer": {
       "openFailed": "Nepavyko atidaryti antrojo lango: {{error}}",
-      "windowTitle": "RapidRAW žiūryklė"
+      "windowTitle": "VariRAW žiūryklė"
     }
   },
   "export": {
@@ -1325,7 +1325,7 @@
     "close": {
       "cancel": "Atšaukti",
       "closeAnyway": "Vis tiek uždaryti",
-      "message": "Pakeitimai, laukiantys sinchronizavimo su Immich: {{number}}. Jie liks šiame kompiuteryje ir bus išsiųsti, kai kitą kartą paleisite RapidRAW ir Immich bus pasiekiamas.",
+      "message": "Pakeitimai, laukiantys sinchronizavimo su Immich: {{number}}. Jie liks šiame kompiuteryje ir bus išsiųsti, kai kitą kartą paleisite VariRAW ir Immich bus pasiekiamas.",
       "title": "Pakeitimai dar neišsaugoti Immich"
     },
     "export": {
@@ -1698,7 +1698,7 @@
     },
     "splash": {
       "addFolder": "Pridėti aplanką",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Tęsti seansą",
       "contribute": "Prisidėti GitHub platformoje",
       "descriptionAndroid": "Žaibiškai greitas, GPU spartinamas RAW nuotraukų redaktorius. Pradėkite atidarę biblioteką.",
@@ -1942,7 +1942,7 @@
         "smartAsAlbums": "Išmanieji albumai, išsaugoti kaip įprasti"
       },
       "startFromEdits": "Pradėti nuo Lightroom pakeitimų",
-      "startFromEditsTooltip": "RapidRAW dar neredaguotos nuotraukos pradeda nuo Lightroom pakeitimų, įskaitant apkirpimą ir ištiesinimą. Kaukės, dėmių šalinimas, objektyvo korekcijos ir fotoaparato profiliai neperkeliami.",
+      "startFromEditsTooltip": "VariRAW dar neredaguotos nuotraukos pradeda nuo Lightroom pakeitimų, įskaitant apkirpimą ir ištiesinimą. Kaukės, dėmių šalinimas, objektyvo korekcijos ir fotoaparato profiliai neperkeliami.",
       "warnings_one": "{{count}} įspėjimas",
       "warnings_few": "{{count}} įspėjimai",
       "warnings_many": "{{count}} įspėjimo",
@@ -1964,7 +1964,7 @@
       "synced_many": "Pritaikyta {{count}} pakeitimo iš {{name}}",
       "synced_other": "Pritaikyta {{count}} pakeitimų iš {{name}}",
       "keepSynced": "Sinchronizuoti su Lightroom",
-      "keepSyncedTooltip": "RapidRAW perima šio katalogo pakeitimus, kai Lightroom jį yra uždaręs. Su RapidRAW papildiniu Lightroom čia atlikti pakeitimai taip pat grįžta į katalogą."
+      "keepSyncedTooltip": "VariRAW perima šio katalogo pakeitimus, kai Lightroom jį yra uždaręs. Su RapidRAW papildiniu Lightroom čia atlikti pakeitimai taip pat grįžta į katalogą."
     },
     "navigator": {
       "sections": {
@@ -2661,7 +2661,7 @@
       },
       "storageTitle": "Saugykla",
       "title": "Duomenų valdymas",
-      "totalUsed": "RapidRAW šiame įrenginyje užima {{size}}."
+      "totalUsed": "VariRAW šiame įrenginyje užima {{size}}."
     },
     "general": {
       "checkForUpdates": "Tikrinti atnaujinimus",
@@ -2679,7 +2679,7 @@
       "hideCollapsedPanels": "Visiškai paslėpti suskleistus skydelius",
       "hideCollapsedPanelsDesc": "Suskleisti šoniniai skydeliai pasislepia, nepalikdami siauros juostos. Atidarykite juos iš apatinės juostos arba sparčiaisiais klavišais.",
       "nativeTitlebar": "Sistemos lango antraštė",
-      "nativeTitlebarDesc": "Naudoja sistemos lango antraštę vietoj RapidRAW antraštės.",
+      "nativeTitlebarDesc": "Naudoja sistemos lango antraštę vietoj VariRAW antraštės.",
       "neutralGreyCanvas": "Neutraliai pilka drobė",
       "neutralGreyCanvasDesc": "Rodo nuotraukas ant neutraliai pilko fono spalvoms ir ekspozicijai vertinti, nepriklausomai nuo temos.",
       "poppins": "Poppins",
@@ -3004,7 +3004,7 @@
         "title": "Redaguoti su"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Dekoduoja ir koduoja vaizdo įrašus bei garsą. RapidRAW turi savo kopiją.",
+      "ffmpegDesc": "Dekoduoja ir koduoja vaizdo įrašus bei garsą. VariRAW turi savo kopiją.",
       "ffmpegBundledDesc": "Vaizdo įrašai naudoja integruotą FFmpeg {{version}}.",
       "ffmpegMissing": "Nepavyko įkelti FFmpeg bibliotekų, todėl vaizdo įrašai lieka paslėpti.",
       "hdr": {
@@ -3085,7 +3085,7 @@
       "rawDecodingUnavailable": "Šis GPU negali atlikti RAW dekodavimo, todėl RAW failai dekoduojami CPU.",
       "renderScale": "Atvaizdavimo raiškos mastelis",
       "renderScaleDesc": "Proporcingai jūsų ekranui. Mažesnės reikšmės greitesnės didelės raiškos ekranuose, bet mažiau ryškios.",
-      "restartRequired": "Iš naujo paleiskite RapidRAW, kad pakeitimai įsigaliotų.",
+      "restartRequired": "Iš naujo paleiskite VariRAW, kad pakeitimai įsigaliotų.",
       "saveRelaunch": "Išsaugoti ir paleisti iš naujo",
       "smallThumbnailRes": "Tinklelio miniatiūrų raiška",
       "smallThumbnailResDesc": "Miniatiūrų dydis bibliotekos tinklelyje. Didesnis ryškesnis, bet ilgiau generuojamas.",
@@ -3190,7 +3190,7 @@
         "stopSyncing": "Nebesinchronizuoti",
         "lastRead": "nuskaityta iš Lightroom {{date}}",
         "closeLightroom": "Šis katalogas atidarytas Lightroom. Pakeitimai bus nuskaityti uždarius Lightroom.",
-        "stopSyncingMessage": "RapidRAW nustos skaityti pakeitimus iš {{name}} ir siųsti juos ten. Jau importuotos nuotraukos, raktažodžiai ir albumai liks."
+        "stopSyncingMessage": "VariRAW nustos skaityti pakeitimus iš {{name}} ir siųsti juos ten. Jau importuotos nuotraukos, raktažodžiai ir albumai liks."
       },
       "importDescription": "Perkelia įvertinimus, žymas, raktažodžius ir albumus iš Lightroom Classic, Capture One, darktable ar digiKam."
     }
@@ -4062,7 +4062,7 @@
       "text": "Tekstas"
     },
     "toasts": {
-      "invalidProject": "Tai ne RapidRAW vaizdo projektas.",
+      "invalidProject": "Tai ne VariRAW vaizdo projektas.",
       "openFailed": "Nepavyko atidaryti projekto.",
       "playbackFailed": "Nepavyko atkurti.",
       "saveFailed": "Nepavyko išsaugoti projekto.",
@@ -4078,7 +4078,7 @@
     },
     "gpuRenderer": {
       "title": "Vaizdo įrašų redagavimas negalimas",
-      "message": "Vaizdo įrašų redagavimui reikia {{setting}}. Įjunkite tai skiltyje {{settings}} › {{category}} ir paleiskite RapidRAW iš naujo.",
+      "message": "Vaizdo įrašų redagavimui reikia {{setting}}. Įjunkite tai skiltyje {{settings}} › {{category}} ir paleiskite VariRAW iš naujo.",
       "openSettings": "Atidaryti nustatymus"
     },
     "tracking": {

@@ -1043,7 +1043,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW 無法解碼此 RAW 檔案，因此您看到和編輯的是相機內嵌的 JPEG 預覽。畫質會低於真正的 RAW，可調整的空間也更小。"
+      "embeddedPreview": "VariRAW 無法解碼此 RAW 檔案，因此您看到和編輯的是相機內嵌的 JPEG 預覽。畫質會低於真正的 RAW，可調整的空間也更小。"
     },
     "toolbar": {
       "history": "歷史記錄",
@@ -1073,7 +1073,7 @@
     },
     "viewer": {
       "openFailed": "無法開啟第二視窗：{{error}}",
-      "windowTitle": "RapidRAW 檢視器"
+      "windowTitle": "VariRAW 檢視器"
     }
   },
   "export": {
@@ -1225,7 +1225,7 @@
     "close": {
       "cancel": "取消",
       "closeAnyway": "仍然關閉",
-      "message": "等待同步到 Immich 的編輯：{{number}}。它們會保留在這台電腦上，並在下次執行 RapidRAW 且 Immich 可用時傳送。",
+      "message": "等待同步到 Immich 的編輯：{{number}}。它們會保留在這台電腦上，並在下次執行 VariRAW 且 Immich 可用時傳送。",
       "title": "編輯尚未同步到 Immich"
     },
     "export": {
@@ -1578,7 +1578,7 @@
     },
     "splash": {
       "addFolder": "新增資料夾",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "繼續工作階段",
       "contribute": "在 GitHub 上貢獻",
       "descriptionAndroid": "一款極速、GPU 加速的 RAW 影像編輯器。開啟圖庫以開始。",
@@ -1807,7 +1807,7 @@
         "smartAsAlbums": "以一般相簿保留的智慧相簿"
       },
       "startFromEdits": "從 Lightroom 的編輯開始",
-      "startFromEditsTooltip": "尚未在 RapidRAW 中編輯的照片會從其 Lightroom 編輯開始，包括裁切和拉直。遮色片、污點移除、鏡頭校正和相機描述檔不會轉換。",
+      "startFromEditsTooltip": "尚未在 VariRAW 中編輯的照片會從其 Lightroom 編輯開始，包括裁切和拉直。遮色片、污點移除、鏡頭校正和相機描述檔不會轉換。",
       "warnings_other": "{{count}} 個警告",
       "import": "匯入",
       "cancel": "取消",
@@ -1823,7 +1823,7 @@
       "showPhotos": "顯示照片",
       "synced_other": "已套用來自 {{name}} 的 {{count}} 項變更",
       "keepSynced": "與 Lightroom 保持同步",
-      "keepSyncedTooltip": "只要 Lightroom 關閉了此目錄，RapidRAW 就會讀取其中的變更。在 Lightroom 中安裝 RapidRAW 外掛程式後，這裡所做的變更也會寫回目錄。"
+      "keepSyncedTooltip": "只要 Lightroom 關閉了此目錄，VariRAW 就會讀取其中的變更。在 Lightroom 中安裝 RapidRAW 外掛程式後，這裡所做的變更也會寫回目錄。"
     },
     "navigator": {
       "sections": {
@@ -2446,7 +2446,7 @@
       },
       "storageTitle": "儲存空間",
       "title": "資料管理",
-      "totalUsed": "RapidRAW 在此裝置上使用了 {{size}}。"
+      "totalUsed": "VariRAW 在此裝置上使用了 {{size}}。"
     },
     "general": {
       "checkForUpdates": "檢查更新",
@@ -2464,7 +2464,7 @@
       "hideCollapsedPanels": "隱藏折疊的面板",
       "hideCollapsedPanelsDesc": "收合的側邊面板會消失，而不是留下一道窄條。可透過底部列或其快速鍵重新開啟。",
       "nativeTitlebar": "原生標題列",
-      "nativeTitlebarDesc": "使用系統視窗標題列，而非 RapidRAW 自己的標題列。",
+      "nativeTitlebarDesc": "使用系統視窗標題列，而非 VariRAW 自己的標題列。",
       "neutralGreyCanvas": "中性灰畫布",
       "neutralGreyCanvasDesc": "無論使用哪種主題，都在中性灰背景上顯示照片，方便判斷色彩與曝光。",
       "poppins": "Poppins",
@@ -2789,7 +2789,7 @@
         "title": "在其他程式中編輯"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "解碼和編碼影片與音訊。RapidRAW 內建一份副本。",
+      "ffmpegDesc": "解碼和編碼影片與音訊。VariRAW 內建一份副本。",
       "ffmpegBundledDesc": "影片使用內建的 FFmpeg {{version}}。",
       "ffmpegMissing": "無法載入 FFmpeg 程式庫，因此影片會保持隱藏。",
       "hdr": {
@@ -2870,7 +2870,7 @@
       "rawDecodingUnavailable": "此 GPU 無法執行 RAW 解碼，因此 RAW 檔案在 CPU 上解碼。",
       "renderScale": "渲染解析度縮放",
       "renderScaleDesc": "相對於顯示器。在高解析度螢幕上，數值越低越快，但清晰度會降低。",
-      "restartRequired": "重新啟動 RapidRAW 以套用這些變更。",
+      "restartRequired": "重新啟動 VariRAW 以套用這些變更。",
       "saveRelaunch": "儲存並重新啟動",
       "smallThumbnailRes": "網格縮圖解析度",
       "smallThumbnailResDesc": "圖庫網格中縮圖的尺寸。越高越清晰，但產生時間更長。",
@@ -2963,7 +2963,7 @@
         "stopSyncing": "停止同步",
         "lastRead": "於 {{date}} 從 Lightroom 讀取",
         "closeLightroom": "Lightroom 正在開啟此目錄。關閉 Lightroom 後會讀取變更。",
-        "stopSyncingMessage": "RapidRAW 將停止讀取 {{name}} 中的變更，也不再向其傳送變更。已匯入的照片、關鍵字和相簿會保留。"
+        "stopSyncingMessage": "VariRAW 將停止讀取 {{name}} 中的變更，也不再向其傳送變更。已匯入的照片、關鍵字和相簿會保留。"
       },
       "importDescription": "從 Lightroom Classic、Capture One、darktable 或 digiKam 匯入評分、標籤、關鍵字和相簿。"
     }
@@ -3808,7 +3808,7 @@
       "text": "文字"
     },
     "toasts": {
-      "invalidProject": "不是 RapidRAW 影片專案。",
+      "invalidProject": "不是 VariRAW 影片專案。",
       "openFailed": "無法開啟專案。",
       "playbackFailed": "無法播放。",
       "saveFailed": "無法儲存專案。",
@@ -3822,7 +3822,7 @@
     },
     "gpuRenderer": {
       "title": "無法使用影片編輯",
-      "message": "影片編輯需要{{setting}}。請在 {{settings}} › {{category}} 中開啟，然後重新啟動 RapidRAW。",
+      "message": "影片編輯需要{{setting}}。請在 {{settings}} › {{category}} 中開啟，然後重新啟動 VariRAW。",
       "openSettings": "開啟設定"
     },
     "tracking": {

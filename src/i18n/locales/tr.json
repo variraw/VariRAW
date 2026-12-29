@@ -1043,7 +1043,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW bu RAW dosyasını çözemedi; bu nedenle kameranın gömülü JPEG önizlemesini görüntülüyor ve düzenliyorsunuz. Gerçek bir RAW dosyasına göre daha düşük kalite ve daha az düzenleme payı bekleyin."
+      "embeddedPreview": "VariRAW bu RAW dosyasını çözemedi; bu nedenle kameranın gömülü JPEG önizlemesini görüntülüyor ve düzenliyorsunuz. Gerçek bir RAW dosyasına göre daha düşük kalite ve daha az düzenleme payı bekleyin."
     },
     "toolbar": {
       "history": "Geçmiş",
@@ -1073,7 +1073,7 @@
     },
     "viewer": {
       "openFailed": "İkinci pencere açılamadı: {{error}}",
-      "windowTitle": "RapidRAW Görüntüleyici"
+      "windowTitle": "VariRAW Görüntüleyici"
     }
   },
   "export": {
@@ -1225,7 +1225,7 @@
     "close": {
       "cancel": "İptal",
       "closeAnyway": "Yine de Kapat",
-      "message": "Immich'i bekleyen düzenlemeler: {{number}}. Bunlar bu bilgisayarda kalır ve RapidRAW bir sonraki çalıştığında Immich'e erişilebiliyorsa gönderilir.",
+      "message": "Immich'i bekleyen düzenlemeler: {{number}}. Bunlar bu bilgisayarda kalır ve VariRAW bir sonraki çalıştığında Immich'e erişilebiliyorsa gönderilir.",
       "title": "Henüz Immich'te olmayan düzenlemeler"
     },
     "export": {
@@ -1578,7 +1578,7 @@
     },
     "splash": {
       "addFolder": "Klasör Ekle",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Oturuma Devam Et",
       "contribute": "GitHub'da Katkıda Bulunun",
       "descriptionAndroid": "Çok hızlı, GPU hızlandırmalı bir RAW görüntü düzenleyici. Başlamak için kitaplığı açın.",
@@ -1812,7 +1812,7 @@
         "smartAsAlbums": "Albüm olarak tutulan akıllı albümler"
       },
       "startFromEdits": "Lightroom düzenlemeleriyle başla",
-      "startFromEditsTooltip": "RapidRAW'da henüz düzenlenmemiş fotoğraflar, kırpma ve düzleştirme dahil Lightroom düzenlemeleriyle başlar. Maskeler, leke giderme, lens düzeltmeleri ve kamera profilleri aktarılmaz.",
+      "startFromEditsTooltip": "VariRAW'da henüz düzenlenmemiş fotoğraflar, kırpma ve düzleştirme dahil Lightroom düzenlemeleriyle başlar. Maskeler, leke giderme, lens düzeltmeleri ve kamera profilleri aktarılmaz.",
       "warnings_one": "{{count}} uyarı",
       "warnings_other": "{{count}} uyarı",
       "import": "İçe Aktar",
@@ -1830,7 +1830,7 @@
       "synced_one": "{{name}} kaynağından {{count}} değişiklik uygulandı",
       "synced_other": "{{name}} kaynağından {{count}} değişiklik uygulandı",
       "keepSynced": "Lightroom ile eşitlenmiş tut",
-      "keepSyncedTooltip": "RapidRAW, Lightroom bu kataloğu kapattığında katalogdaki değişiklikleri alır. Lightroom'daki RapidRAW eklentisiyle burada yapılan değişiklikler de kataloğa geri yazılır."
+      "keepSyncedTooltip": "VariRAW, Lightroom bu kataloğu kapattığında katalogdaki değişiklikleri alır. Lightroom'daki RapidRAW eklentisiyle burada yapılan değişiklikler de kataloğa geri yazılır."
     },
     "navigator": {
       "sections": {
@@ -2469,7 +2469,7 @@
       },
       "storageTitle": "Depolama",
       "title": "Veri Yönetimi",
-      "totalUsed": "RapidRAW bu cihazda {{size}} kullanıyor."
+      "totalUsed": "VariRAW bu cihazda {{size}} kullanıyor."
     },
     "general": {
       "checkForUpdates": "Güncellemeleri Denetle",
@@ -2487,7 +2487,7 @@
       "hideCollapsedPanels": "Daraltılmış Panelleri Gizle",
       "hideCollapsedPanelsDesc": "Daraltılmış yan paneller dar bir şerit bırakmak yerine kaybolur. Alt çubuktan veya kısayollarıyla yeniden açın.",
       "nativeTitlebar": "Yerel Başlık Çubuğu",
-      "nativeTitlebarDesc": "RapidRAW'ın kendi başlık çubuğu yerine sistemin pencere başlık çubuğunu kullanır.",
+      "nativeTitlebarDesc": "VariRAW'ın kendi başlık çubuğu yerine sistemin pencere başlık çubuğunu kullanır.",
       "neutralGreyCanvas": "Nötr Gri Tuval",
       "neutralGreyCanvasDesc": "Temadan bağımsız olarak renk ve pozlamayı değerlendirmek için fotoğrafları nötr gri üzerinde gösterir.",
       "poppins": "Poppins",
@@ -2812,7 +2812,7 @@
         "title": "Şununla Düzenle"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Video ve sesi çözer ve kodlar. RapidRAW kendi kopyasını içerir.",
+      "ffmpegDesc": "Video ve sesi çözer ve kodlar. VariRAW kendi kopyasını içerir.",
       "ffmpegBundledDesc": "Videolar yerleşik FFmpeg {{version}} kullanır.",
       "ffmpegMissing": "FFmpeg kitaplıkları yüklenemedi, bu nedenle videolar gizli kalıyor.",
       "hdr": {
@@ -2893,7 +2893,7 @@
       "rawDecodingUnavailable": "Bu GPU RAW çözmeyi çalıştıramıyor, bu nedenle RAW dosyaları CPU'da çözülüyor.",
       "renderScale": "Oluşturma Çözünürlüğü Ölçeği",
       "renderScaleDesc": "Ekranınıza göredir. Düşük değerler yüksek çözünürlüklü ekranlarda daha hızlıdır ancak daha az keskindir.",
-      "restartRequired": "Bu değişiklikleri uygulamak için RapidRAW'ı yeniden başlatın.",
+      "restartRequired": "Bu değişiklikleri uygulamak için VariRAW'ı yeniden başlatın.",
       "saveRelaunch": "Kaydet ve Yeniden Başlat",
       "smallThumbnailRes": "Izgara Küçük Resim Çözünürlüğü",
       "smallThumbnailResDesc": "Kitaplık ızgarasındaki küçük resimlerin boyutu. Yüksek değerler daha keskindir ancak oluşturulması daha uzun sürer.",
@@ -2990,7 +2990,7 @@
         "stopSyncing": "Eşitlemeyi Durdur",
         "lastRead": "Lightroom'dan son okuma: {{date}}",
         "closeLightroom": "Bu katalog Lightroom'da açık. Değişiklikler, Lightroom kapatıldığında okunur.",
-        "stopSyncingMessage": "RapidRAW, {{name}} kataloğundaki değişiklikleri okumayı ve bu kataloğa değişiklik göndermeyi bırakır. Daha önce içe aktarılmış fotoğraflar, anahtar kelimeler ve albümler kalır."
+        "stopSyncingMessage": "VariRAW, {{name}} kataloğundaki değişiklikleri okumayı ve bu kataloğa değişiklik göndermeyi bırakır. Daha önce içe aktarılmış fotoğraflar, anahtar kelimeler ve albümler kalır."
       },
       "importDescription": "Puanları, etiketleri, anahtar kelimeleri ve albümleri Lightroom Classic, Capture One, darktable veya digiKam'dan aktarır."
     }
@@ -3836,7 +3836,7 @@
       "text": "Metin"
     },
     "toasts": {
-      "invalidProject": "Bir RapidRAW video projesi değil.",
+      "invalidProject": "Bir VariRAW video projesi değil.",
       "openFailed": "Proje açılamadı.",
       "playbackFailed": "Oynatılamadı.",
       "saveFailed": "Proje kaydedilemedi.",
@@ -3850,7 +3850,7 @@
     },
     "gpuRenderer": {
       "title": "Video düzenleme kullanılamıyor",
-      "message": "Video düzenleme için {{setting}} gerekir. {{settings}} › {{category}} bölümünden açın, ardından RapidRAW'ı yeniden başlatın.",
+      "message": "Video düzenleme için {{setting}} gerekir. {{settings}} › {{category}} bölümünden açın, ardından VariRAW'ı yeniden başlatın.",
       "openSettings": "Ayarları Aç"
     },
     "tracking": {

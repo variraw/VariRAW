@@ -181,7 +181,7 @@ pub fn encode_linear_dng(raster: &Raster, description: &DngDescription) -> Resul
 
     let unique_model = format!("{} {}", description.make, description.model);
     let unique_model = match unique_model.trim() {
-        "" => "RapidRAW Merge",
+        "" => "VariRAW Merge",
         name => name,
     };
     let mut entries = vec![
@@ -196,7 +196,7 @@ pub fn encode_linear_dng(raster: &Raster, description: &DngDescription) -> Resul
         Entry::shorts(274, &[1]),
         Entry::shorts(277, &[CHANNELS as u16]),
         Entry::shorts(284, &[1]),
-        Entry::ascii(305, "RapidRAW"),
+        Entry::ascii(305, "VariRAW"),
         Entry::shorts(317, &[FLOATING_POINT_PREDICTOR]),
         Entry::longs(322, &[TILE_SIZE as u32]),
         Entry::longs(323, &[TILE_SIZE as u32]),

@@ -1139,7 +1139,7 @@
       }
     },
     "toasts": {
-      "embeddedPreview": "RapidRAW nedokázal dekódovat tento soubor RAW, takže vidíte a upravujete vložený náhled JPEG z fotoaparátu. Počítejte s nižší kvalitou a menší rezervou pro úpravy než u skutečného RAW."
+      "embeddedPreview": "VariRAW nedokázal dekódovat tento soubor RAW, takže vidíte a upravujete vložený náhled JPEG z fotoaparátu. Počítejte s nižší kvalitou a menší rezervou pro úpravy než u skutečného RAW."
     },
     "toolbar": {
       "history": "Historie",
@@ -1169,7 +1169,7 @@
     },
     "viewer": {
       "openFailed": "Druhé okno nelze otevřít: {{error}}",
-      "windowTitle": "Prohlížeč RapidRAW"
+      "windowTitle": "Prohlížeč VariRAW"
     }
   },
   "export": {
@@ -1325,7 +1325,7 @@
     "close": {
       "cancel": "Zrušit",
       "closeAnyway": "Přesto zavřít",
-      "message": "Úpravy čekající na Immich: {{number}}. Zůstávají v tomto počítači a odešlou se, až RapidRAW příště poběží a Immich bude dostupný.",
+      "message": "Úpravy čekající na Immich: {{number}}. Zůstávají v tomto počítači a odešlou se, až VariRAW příště poběží a Immich bude dostupný.",
       "title": "Úpravy ještě nejsou v Immichi"
     },
     "export": {
@@ -1698,7 +1698,7 @@
     },
     "splash": {
       "addFolder": "Přidat složku",
-      "brand": "RapidRAW",
+      "brand": "VariRAW",
       "continueSession": "Pokračovat v relaci",
       "contribute": "Přispějte na GitHubu",
       "descriptionAndroid": "Ohromně rychlý editor snímků RAW s akcelerací GPU. Otevřete knihovnu a začněte.",
@@ -1942,7 +1942,7 @@
         "smartAsAlbums": "Chytrá alba uložená jako běžná alba"
       },
       "startFromEdits": "Začít z úprav Lightroomu",
-      "startFromEditsTooltip": "Fotky, které ještě nebyly upraveny v RapidRAW, začnou z úprav z Lightroomu včetně oříznutí a narovnání. Masky, odstranění skvrn, korekce objektivu a profily fotoaparátu se nepřenesou.",
+      "startFromEditsTooltip": "Fotky, které ještě nebyly upraveny ve VariRAW, začnou z úprav z Lightroomu včetně oříznutí a narovnání. Masky, odstranění skvrn, korekce objektivu a profily fotoaparátu se nepřenesou.",
       "warnings_one": "{{count}} upozornění",
       "warnings_few": "{{count}} upozornění",
       "warnings_many": "{{count}} upozornění",
@@ -1964,7 +1964,7 @@
       "synced_many": "{{count}} změny z {{name}} použito",
       "synced_other": "{{count}} změn z {{name}} použito",
       "keepSynced": "Udržovat synchronizaci s Lightroomem",
-      "keepSyncedTooltip": "RapidRAW načte změny tohoto katalogu, kdykoli ho má Lightroom zavřený. S pluginem RapidRAW v Lightroomu se změny provedené zde vracejí i do katalogu."
+      "keepSyncedTooltip": "VariRAW načte změny tohoto katalogu, kdykoli ho má Lightroom zavřený. S pluginem RapidRAW v Lightroomu se změny provedené zde vracejí i do katalogu."
     },
     "navigator": {
       "sections": {
@@ -2661,7 +2661,7 @@
       },
       "storageTitle": "Úložiště",
       "title": "Správa dat",
-      "totalUsed": "RapidRAW na tomto zařízení zabírá {{size}}."
+      "totalUsed": "VariRAW na tomto zařízení zabírá {{size}}."
     },
     "general": {
       "checkForUpdates": "Kontrolovat aktualizace",
@@ -2679,7 +2679,7 @@
       "hideCollapsedPanels": "Skrýt sbalené panely",
       "hideCollapsedPanelsDesc": "Sbalené boční panely zmizí, místo aby po nich zůstal úzký pruh. Znovu je otevřete ze spodní lišty nebo jejich zkratkami.",
       "nativeTitlebar": "Nativní záhlaví",
-      "nativeTitlebarDesc": "Použije systémové záhlaví okna místo vlastního záhlaví RapidRAW.",
+      "nativeTitlebarDesc": "Použije systémové záhlaví okna místo vlastního záhlaví VariRAW.",
       "neutralGreyCanvas": "Neutrální šedé plátno",
       "neutralGreyCanvasDesc": "Zobrazí fotografie na neutrální šedé pro posouzení barev a expozice bez ohledu na motiv.",
       "poppins": "Poppins",
@@ -3004,7 +3004,7 @@
         "title": "Upravit v"
       },
       "ffmpeg": "FFmpeg",
-      "ffmpegDesc": "Dekóduje a kóduje video a zvuk. RapidRAW obsahuje vlastní kopii.",
+      "ffmpegDesc": "Dekóduje a kóduje video a zvuk. VariRAW obsahuje vlastní kopii.",
       "ffmpegBundledDesc": "Videa používají vestavěné FFmpeg {{version}}.",
       "ffmpegMissing": "Knihovny FFmpeg se nepodařilo načíst, proto zůstanou videa skrytá.",
       "hdr": {
@@ -3085,7 +3085,7 @@
       "rawDecodingUnavailable": "Tato GPU nezvládne dekódování RAW, proto se soubory RAW dekódují na CPU.",
       "renderScale": "Měřítko rozlišení vykreslení",
       "renderScaleDesc": "Vzhledem k vašemu displeji. Nižší hodnoty jsou na obrazovkách s vysokým rozlišením rychlejší, ale méně ostré.",
-      "restartRequired": "Pro použití změn restartujte RapidRAW.",
+      "restartRequired": "Pro použití změn restartujte VariRAW.",
       "saveRelaunch": "Uložit a znovu spustit",
       "smallThumbnailRes": "Rozlišení miniatur mřížky",
       "smallThumbnailResDesc": "Velikost miniatur v mřížce knihovny. Vyšší je ostřejší, ale generuje se déle.",
@@ -3190,7 +3190,7 @@
         "stopSyncing": "Ukončit synchronizaci",
         "lastRead": "načteno z Lightroomu {{date}}",
         "closeLightroom": "Lightroom má tento katalog otevřený. Změny se načtou po zavření Lightroomu.",
-        "stopSyncingMessage": "RapidRAW přestane načítat změny z {{name}} a odesílat do něj změny. Již importované fotky, klíčová slova a alba zůstanou."
+        "stopSyncingMessage": "VariRAW přestane načítat změny z {{name}} a odesílat do něj změny. Již importované fotky, klíčová slova a alba zůstanou."
       },
       "importDescription": "Převezme hodnocení, štítky, klíčová slova a alba z Lightroomu Classic, Capture One, darktable nebo digiKamu."
     }
@@ -4062,7 +4062,7 @@
       "text": "Text"
     },
     "toasts": {
-      "invalidProject": "Nejde o video projekt RapidRAW.",
+      "invalidProject": "Nejde o video projekt VariRAW.",
       "openFailed": "Projekt se nepodařilo otevřít.",
       "playbackFailed": "Přehrávání se nezdařilo.",
       "saveFailed": "Projekt se nepodařilo uložit.",
@@ -4078,7 +4078,7 @@
     },
     "gpuRenderer": {
       "title": "Úpravy videa nejsou k dispozici",
-      "message": "Úpravy videa vyžadují {{setting}}. Zapněte je v {{settings}} › {{category}} a restartujte RapidRAW.",
+      "message": "Úpravy videa vyžadují {{setting}}. Zapněte je v {{settings}} › {{category}} a restartujte VariRAW.",
       "openSettings": "Otevřít nastavení"
     },
     "tracking": {
